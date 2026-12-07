@@ -135,6 +135,8 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 .gate{display:grid;gap:6px;background:#eef4fb;border:1px solid #b9cde4;border-radius:8px;padding:10px}
 .gate select{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:16px;background:#fff}
 .gate .np{font-weight:700;color:#8a5a00}
+.locsel{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:16px;background:#fff;width:100%}
+.it.na .tx{color:var(--muted)}
 .linkbtn{background:none;border:0;color:var(--info);font-weight:600;font-size:14px;cursor:pointer;padding:6px 0;text-align:left}
 /* work order */
 .wo-rows{display:grid;gap:6px}
@@ -221,7 +223,7 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 <script>
 (() => {
 "use strict";
-const VERSION = "0.2.4";
+const VERSION = "0.2.5";
 const VDATE = "2026-12-07";
 const PACK_FILES = ["packs/g9k1m-sms.json", "packs/g9k1m-pm.json"];
 const PHOTO_MAX = 80*1024;
@@ -350,14 +352,19 @@ const reqList = cl => ((PACKS[cl.pack].photos||{}).required||[]);
 function changedSinceSend(j){ const last=j.sends.length?j.sends[j.sends.length-1].at:0; return (j.dirtyAt||j.updated) > last+1000; }
 function clStats(j, cl){
   const p=PACKS[cl.pack]; let items=0, done=0, certs=0, certDone=0, rd=0, rdDone=0;
-  p.sections.forEach(s=>{ if (skipped(cl,s)) return; (s.items||[]).forEach(i=>{ items++; if (cl.items[i.line]&&cl.items[i.line].pass) done++; });
+  p.sections.forEach(s=>{ if (skipped(cl,s)) return; (s.items||[]).forEach(i=>{ if (itemNA(cl,i)) return; items++; if (cl.items[i.line]&&cl.items[i.line].pass) done++; });
     if (s.cert){ certs++; if (cl.cert[s.num]) certDone++; }
     (s.readings||[]).forEach(g=>g.fields.forEach(f=>{ rd++; if ((cl.readings[rkey(g,f)]||"").trim()) rdDone++; })); });
   const req=reqList(cl), reqDone=req.filter(r=>reqPhotos(j,cl.id,r.id).length).length, extra=j.photos.filter(p=>p.cl===cl.id&&!p.req).length;
   return {items,done,certs,certDone,rd,rdDone,req:req.length,reqDone,extra};
 }
 const rkey = (g,f) => g.group+"|"+f.label+"|"+f.unit;
-const gateOf = (cl,s) => s.gate ? ((cl.gates||{})[s.num]||"") : "";
+const locOf = cl => (PACKS[cl.pack].location ? (cl.location||"") : "");
+const itemNA = (cl,it) => !!(it.loc && locOf(cl) && it.loc!==locOf(cl));
+const gateOpts = (cl,s) => s.gate.options.filter(o=>!o.loc || !locOf(cl) || o.loc.includes(locOf(cl)));
+const gateFixed = (cl,s) => !!(s.gate && locOf(cl) && gateOpts(cl,s).length===1);
+const gateOf = (cl,s) => { if (!s.gate) return ""; const os=gateOpts(cl,s), v=(cl.gates||{})[s.num]||""; if (os.some(o=>o.id===v)) return v; return gateFixed(cl,s) ? os[0].id : ""; };
+const lineRange = s => (s.items||[]).length ? `${s.items[0].line}–${s.items[s.items.length-1].line}` : "";
 const gateOpt = (cl,s) => s.gate ? s.gate.options.find(o=>o.id===gateOf(cl,s)) : null;
 const skipped = (cl,s) => !!(gateOpt(cl,s)||{}).skip;
 const numv = v => { const x=parseFloat(String(v??"").replace(/,/g,"")); return isFinite(x)?x:null; };
@@ -465,9 +472,10 @@ $("v-wo").addEventListener("click", async e=>{ const t=e.target;
 
 // ---------- Checklist ----------
 function openCL(id){ curCl=cur.checklists.find(c=>c.id===id); if (!curCl) return; setView("cl"); setTitle(PACKS[curCl.pack].title, curCl.asset||jobTitle(cur)); renderCL(); }
-function secStatus(cl,s){ if (skipped(cl,s)) return {txt:"NOT PERFORMED", ph:photosFor(cur,cl.id,s.num).length, full:true}; const its=s.items||[]; const done=its.filter(i=>cl.items[i.line]&&cl.items[i.line].pass).length; const rd=(s.readings||[]).reduce((n,g)=>n+g.fields.filter(f=>(cl.readings[rkey(g,f)]||"").trim()).length,0), rt=(s.readings||[]).reduce((n,g)=>n+g.fields.length,0);
+function secStatus(cl,s){ if (skipped(cl,s)) return {txt:"NOT PERFORMED", ph:photosFor(cur,cl.id,s.num).length, full:true}; const its=(s.items||[]).filter(i=>!itemNA(cl,i)); const done=its.filter(i=>cl.items[i.line]&&cl.items[i.line].pass).length; const rd=(s.readings||[]).reduce((n,g)=>n+g.fields.filter(f=>(cl.readings[rkey(g,f)]||"").trim()).length,0), rt=(s.readings||[]).reduce((n,g)=>n+g.fields.length,0);
   const ph=photosFor(cur,cl.id,s.num).length; const full = its.length ? (done===its.length && (!s.cert||cl.cert[s.num])) : rd===rt;
   return {txt: its.length?`${done}/${its.length}${s.cert?(cl.cert[s.num]?" · CERT ✓":" · CERT"):""}`:`${rd}/${rt}`, ph, full}; }
+function locLabel(cl){ const L=PACKS[cl.pack].location; const o=L&&L.options.find(x=>x.id===locOf(cl)); return o?o.label:"Not recorded"; }
 function fieldHtml(cl,g,f){ const k=rkey(g,f), v=cl.readings[k]||"";
   const ctl = f.type==="choice" ? `<select data-rd="${esc(k)}"><option value=""></option>${f.options.map(o=>`<option ${v===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`
     : `<input type="text" ${f.type==="text"?'autocapitalize="characters" autocomplete="off"':'inputmode="decimal"'} data-rd="${esc(k)}" ${f.min!=null?`data-min="${f.min}"`:""} ${f.max!=null?`data-max="${f.max}"`:""} class="${oos(f,v)?"oos":""}" value="${esc(v)}">`;
@@ -483,13 +491,14 @@ async function renderCL(){
       <div class="secbody">
         ${s.warning?`<div class="warnbox">${esc(s.warning)}</div>`:""}
         ${s.note?`<div class="secnote">${esc(s.note)}</div>`:""}
-        ${s.gate?`<label class="gate"><b>${esc(s.gate.question)}</b><select data-gate="${s.num}"><option value="">Choose…</option>${s.gate.options.map(o=>`<option value="${esc(o.id)}" ${gateOf(cl,s)===o.id?"selected":""}>${esc(o.label)}</option>`).join("")}</select>${skipped(cl,s)?`<span class="np">This section is recorded as not performed. Nothing below is needed.</span>`:""}</label>`:""}
+        ${s.gate?`<label class="gate"><b>${esc(s.gate.question)}</b>${gateFixed(cl,s)?`<span>${esc(gateOpt(cl,s).label)} <span class="small muted">(set by PM location)</span></span>`:`<select data-gate="${s.num}"><option value="">Choose…</option>${gateOpts(cl,s).map(o=>`<option value="${esc(o.id)}" ${gateOf(cl,s)===o.id?"selected":""}>${esc(o.label)}</option>`).join("")}</select>`}${skipped(cl,s)?`<span class="np">Lines ${lineRange(s)} are recorded as not performed. Nothing below is needed.</span>`:""}</label>`:""}
         ${skipped(cl,s)?"":`<div class="secphotos">${thumbs}
           <label class="camb up">📷 Extra photo<input type="file" accept="image/*" capture="environment" data-shoot="${s.num}"></label>
           <label class="camb up">Upload<input type="file" accept="image/*" multiple data-upload="${s.num}"></label><span class="small muted">Optional. Prints at the end of the PDF, tagged to this section.</span></div>
         ${(s.items||[]).length?`<div class="items">${s.items.map(i=>{ const v=cl.items[i.line]||{};
+          if (itemNA(cl,i)) return `<div class="it na"><span class="ln">${i.line}</span><span class="tx">${esc(i.text)}</span><span class="small muted">N/A (${esc(locLabel(cl))})</span><span class="small muted">N/A</span></div>`;
           return `<div class="it${v.pass?" done":""}"><span class="ln">${i.line}</span><span class="tx">${esc(i.text)}</span><input class="nt" type="text" data-note="${i.line}" value="${esc(v.note||"")}" placeholder="Notes / setting" aria-label="Notes line ${i.line}"><input class="chk" type="checkbox" data-pass="${i.line}" ${v.pass?"checked":""} aria-label="Pass line ${i.line}"></div>`; }).join("")}</div>
-          <button class="linkbtn" type="button" data-all="${s.num}">Mark all ${s.items.length} lines passed</button>`:""}
+          <button class="linkbtn" type="button" data-all="${s.num}">Mark all ${s.items.filter(i=>!itemNA(cl,i)).length} lines passed</button>`:""}
         ${(s.readings||[]).length?`<div class="rgrid">${s.readings.map(g=>`<div class="rg"><h4>${esc(g.group)}</h4>${g.fields.map(f=>fieldHtml(cl,g,f)).join("")}</div>`).join("")}</div>`:""}
         ${s.cert?`<label class="cert"><span><b>CERT</b><br><span class="small">${esc(p.certText)}</span></span><input class="chk" type="checkbox" data-cert="${s.num}" ${cl.cert[s.num]?"checked":""} aria-label="Certify section ${s.num}"></label>`:""}`}
       </div></details>`; }));
@@ -509,7 +518,8 @@ async function renderCL(){
     <div class="progress"><div class="row"><span><b>${st.done}</b> of ${st.items} checked · CERT ${st.certDone}/${st.certs}</span><span>${noPh(cur)?"photos not permitted":`screen photos ${st.reqDone}/${st.req}`} · readings ${st.rdDone}/${st.rd}</span></div><span class="meter"><i style="width:${Math.round(100*st.done/Math.max(1,st.items))}%"></i></span></div>
     <div class="ppe">${esc(p.ppe)}</div>
     <div class="card"><div class="grid2"><div class="fld"><label for="cl-asset">Asset #</label><input id="cl-asset" value="${esc(cl.asset)}" autocapitalize="characters" autocomplete="off"></div>
-      <div class="fld"><label>Checklist</label><div class="small" style="padding-top:6px">${esc(p.subtitle)}<br><span class="muted">pack ${esc(p.packVersion)}</span></div></div></div></div>
+      <div class="fld"><label>Checklist</label><div class="small" style="padding-top:6px">${esc(p.subtitle)}<br><span class="muted">pack ${esc(p.packVersion)}</span></div></div></div>
+      ${p.location?`<div class="fld"><label for="cl-loc">${esc(p.location.question)}</label><select id="cl-loc" class="locsel"><option value="">Choose…</option>${p.location.options.map(o=>`<option value="${esc(o.id)}" ${locOf(cl)===o.id?"selected":""}>${esc(o.label)}</option>`).join("")}</select></div>`:""}</div>
     ${reqHtml}
     ${otherHtml}
     ${secs.join("")}
@@ -524,6 +534,7 @@ function refreshCLHeader(){ const st=clStats(cur,curCl); const pr=document.query
 $("v-cl").addEventListener("change", async e=>{ const t=e.target, cl=curCl;
   if (t.dataset.pass){ const v=cl.items[t.dataset.pass]||(cl.items[t.dataset.pass]={}); v.pass=t.checked; t.closest(".it").classList.toggle("done",t.checked); saveSoon(); refreshCLHeader(); }
   if (t.dataset.cert){ cl.cert[t.dataset.cert]=t.checked; saveSoon(); refreshCLHeader(); }
+  if (t.id==="cl-loc"){ cl.location=t.value; saveSoon(); renderCL(); return; }
   if (t.dataset.gate){ (cl.gates||(cl.gates={}))[t.dataset.gate]=t.value; saveSoon(); renderCL(); return; }
   if ((t.dataset.rshoot||t.dataset.rup) && t.files.length){ const f=t.files[0]; t.value=""; const sec=PACKS[cl.pack].sections; cropFlow(f, {cl:cl.id, sec:null, req:t.dataset.rshoot||t.dataset.rup}); return; }
   if (t.dataset.shoot && t.files.length){ const f=t.files[0]; t.value=""; cropFlow(f, {cl:cl.id, sec:+t.dataset.shoot}); }
@@ -537,7 +548,7 @@ $("v-cl").addEventListener("input", e=>{ const t=e.target, cl=curCl;
 });
 $("v-cl").addEventListener("click", e=>{ const t=e.target;
   const th=t.closest("[data-ph]"); if (th){ openPhotoSheet(th.dataset.ph); return; }
-  if (t.dataset.all){ const s=PACKS[curCl.pack].sections.find(x=>x.num===+t.dataset.all); s.items.forEach(i=>{ const v=curCl.items[i.line]||(curCl.items[i.line]={}); v.pass=true; });
+  if (t.dataset.all){ const s=PACKS[curCl.pack].sections.find(x=>x.num===+t.dataset.all); s.items.forEach(i=>{ if (itemNA(curCl,i)) return; const v=curCl.items[i.line]||(curCl.items[i.line]={}); v.pass=true; });
     saveSoon(); renderCL(); toast("All lines marked passed. CERT is still yours to tick."); }
   if (t.id==="cl-remove"){ openSheet("Remove checklist?", `<div class="banner bad">This removes <b>${esc(PACKS[curCl.pack].title)}${curCl.asset?" · "+esc(curCl.asset):""}</b> and its section photos from this job.</div><button class="btn bad wide" type="button" id="rm-yes">Remove checklist</button><button class="btn ghost wide" type="button" id="rm-no">Keep it</button>`); }
 });
@@ -673,7 +684,9 @@ function baseName(j){ const kinds=[...new Set(j.checklists.map(c=>PACKS[c.pack].
 function openSend(){
   const j=cur; if (!j) return; const ws=woStats(j);
   const warn=[]; if (!ws.signed) warn.push("The Work Order is not fully signed.");
-  j.checklists.forEach(cl=>{ const s=clStats(j,cl); const name=PACKS[cl.pack].title+(cl.asset?" · "+cl.asset:""); if (s.done<s.items) warn.push(`${esc(name)}: ${s.items-s.done} line${s.items-s.done>1?"s":""} unchecked (explain in comments).`); PACKS[cl.pack].sections.forEach(sc=>{ if (sc.gate && !gateOf(cl,sc)) warn.push(`${esc(name)}: section ${sc.num} test conditions not recorded.`); });
+  j.checklists.forEach(cl=>{ const s=clStats(j,cl); const name=PACKS[cl.pack].title+(cl.asset?" · "+cl.asset:""); if (s.done<s.items) warn.push(`${esc(name)}: ${s.items-s.done} line${s.items-s.done>1?"s":""} unchecked (explain in comments).`); if (PACKS[cl.pack].location && !locOf(cl)) warn.push(`${esc(name)}: ${esc(PACKS[cl.pack].location.question)} not recorded.`);
+    PACKS[cl.pack].sections.forEach(sc=>{ if (sc.gate && !gateOf(cl,sc)) warn.push(`${esc(name)}: section ${sc.num} test conditions not recorded.`); });
+    if (cl.asset && !(j.wo.assets||"").toUpperCase().split(/[\s,;\/]+/).includes(cl.asset.toUpperCase())) warn.push(`${esc(name)}: asset ${esc(cl.asset)} is not on the Work Order (Asset(s) field).`);
     if (s.certDone<s.certs) warn.push(`${esc(name)}: ${s.certs-s.certDone} section${s.certs-s.certDone>1?"s":""} not certified.`); });
   if (noPh(j) && !(j.noPhotos.reason||"").trim()) warn.push("Photos not permitted is on, but no reason is given (job screen).");
   openSheet("Send job", `
@@ -714,9 +727,10 @@ function buildCsv(j){
   push({...base(j.wo.assets),record:"WORK_ORDER",item:"Signed",value:(j.wo.sigTech?"S.P.I. rep "+j.wo.sigTech.date:"S.P.I. rep not signed")+"; "+(j.wo.sigCust?"customer "+j.wo.sigCust.date:"customer not signed")});
   if (j.wo.comments) push({...base(j.wo.assets),record:"WORK_ORDER",item:"Comments",notes:j.wo.comments});
   j.checklists.forEach(cl=>{ const p=PACKS[cl.pack], b=base(cl.asset,cl,p);
+    if (p.location) push({...b,record:"LOCATION",item:p.location.question,value:locOf(cl)?locLabel(cl):"",result:locOf(cl)?"":"NOT RECORDED"});
     p.sections.forEach(s=>{ const sk=skipped(cl,s);
       if (s.gate) push({...b,record:"CONDITIONS",section:s.num,section_title:s.title,item:s.gate.question,result:sk?"NOT PERFORMED":(gateOf(cl,s)?"PERFORMED":"NOT RECORDED"),value:(gateOpt(cl,s)||{}).label||""});
-      (s.items||[]).forEach(i=>{ const v=cl.items[i.line]||{}; push({...b,record:"ITEM",section:s.num,section_title:s.title,line:i.line,item:i.text,result:sk?"NOT PERFORMED":v.pass?"PASS":"OPEN",notes:v.note||""}); });
+      (s.items||[]).forEach(i=>{ const v=cl.items[i.line]||{}; push({...b,record:"ITEM",section:s.num,section_title:s.title,line:i.line,item:i.text,result:sk?"NOT PERFORMED":itemNA(cl,i)?"N/A":v.pass?"PASS":"OPEN",notes:itemNA(cl,i)?"N/A at "+locLabel(cl):(v.note||"")}); });
       (s.readings||[]).forEach(g=>g.fields.forEach(f=>{ const v=cl.readings[rkey(g,f)]||""; push({...b,record:"READING",section:s.num,section_title:s.title,item:f.label,group:g.group,value:v,unit:f.unit||"",result:sk?"NOT PERFORMED":oos(f,v)?"OUT OF SPEC":"",notes:specTxt(f)?"spec "+specTxt(f)+" "+(f.unit||""):""}); }));
       if (s.cert && !sk) push({...b,record:"CERT",section:s.num,section_title:s.title,result:cl.cert[s.num]?"CERTIFIED":"NOT CERTIFIED"}); });
     if (cl.comments) push({...b,record:"COMMENT",notes:cl.comments});
@@ -755,8 +769,8 @@ async function buildPdf(j){
   const newPage=()=>{ P={c:"",x:new Set(),hdr}; pages.push(P);
     for (let i=0;i<40;i++){ const f=i/40; const a=f<.55?[0.71,0.12,0.14]:[0.44,0.07,0.08], b=f<.55?[0.44,0.07,0.08]:[0.07,0.09,0.13], k=f<.55?f/.55:(f-.55)/.45; P.c+=`${a.map((v,n)=>(v+(b[n]-v)*k).toFixed(3)).join(" ")} rg ${(i*W/40).toFixed(1)} ${H-52} ${(W/40+0.6).toFixed(1)} 52 re f\n`; }
     T(M,H-24,15,hdr.title,true,"1 1 1"); T(M,H-41,9,hdr.sub,false,"1 1 1"); TR(W-M,H-24,9,"SURE POWER, INC.",true,"1 1 1"); TR(W-M,H-41,8.5,hdr.right||"",false,"1 1 1");
-    y=H-66; if (hdr.info){ hdr.info(); } };
-  const need=h=>{ if (y-h<M+22) newPage(); };
+    y=H-66; if (hdr.info){ hdr.info(); } pageTop=y; };
+  let pageTop=0; const need=h=>{ if (y-h<M+22) newPage(); };
   // ---- Work Order ----
   const w=j.wo;
   hdr={title:"WORK ORDER", sub:"Sure Power, Inc. · UPS Rental", right:"Job #: "+(w.job||"—")};
@@ -780,22 +794,34 @@ async function buildPdf(j){
     hdr={title:p.title.toUpperCase(), sub:p.subtitle, right:"Pack "+p.packVersion, info:()=>{ const cw3=CW/3; info.forEach(([l,v],i)=>{ const x=M+(i%3)*cw3, yy=y-16-Math.floor(i/3)*16; T(x,yy,8,l.toUpperCase()+":",true,MUT); T(x+textW(l.toUpperCase()+": ",8,true)+2,yy,9,wrapW(v||"",cw3-70,9)[0]||""); }); y-=46; }};
     newPage();
     rect(M,y-18,CW,18,"0.98 0.91 0.91","0.71 0.12 0.14"); const ppw=textW(p.ppe,8.5,true); T(M+(CW-ppw)/2,y-12,8.5,p.ppe,true,RED); y-=26;
+    if (p.location){ const lq=p.location.question.toUpperCase()+":"; rect(M,y-18,CW,18,"0.93 0.96 0.98",LINE); T(M+6,y-12.5,9,lq,true,MUT); T(M+12+textW(lq,9,true),y-12.5,9.5,locOf(cl)?locLabel(cl):"NOT RECORDED",true,locOf(cl)?INK:"0.66 0.42 0"); y-=26; }
     const cLn=30, cNt=150, cPs=34, cDs=CW-cLn-cNt-cPs;
+    const itH=it=>{ const v=cl.items[it.line]||{}; return Math.max(wrapW(it.text,cDs-8,8.5).length, itemNA(cl,it)?1:wrapW(v.note||"",cNt-8,8.5).length)*10.5+6; };
+    const rdRows=s=>{ const r=[]; (s.readings||[]).forEach((g,gi)=>{ const h=14+g.fields.length*13+4; if (gi%2===0) r.push(h); else r[r.length-1]=Math.max(r[r.length-1],h); }); return r; };
+    const noteH=s=>s.note?wrapW(s.note,CW-12,8.5).length*10.5+6:0;
+    const secH=s=>{ let h=18+(s.warning?16:0)+noteH(s)+(s.gate?16:0); if (skipped(cl,s)) return h+18;
+      if ((s.items||[]).length) h+=14+s.items.reduce((n,it)=>n+itH(it),0); h+=rdRows(s).reduce((n,x)=>n+x+6,0); return h+(s.cert?20:0); };
     for (const s of p.sections){
       const band=cont=>{ rect(M,y-18,CW,18,"0.44 0.07 0.08",null); T(M+6,y-12.5,10,`${s.num}. ${s.title.toUpperCase()}${cont?"  (CONTINUED)":""}`,true,"1 1 1"); y-=18; };
       const colHead=()=>{ rect(M,y-14,CW,14,SOFT,LINE); T(M+4,y-10,7.5,"LINE",true,MUT); T(M+cLn+4,y-10,7.5,"DESCRIPTION",true,MUT); T(M+cLn+cDs+4,y-10,7.5,"NOTES / SETTING",true,MUT); T(M+CW-cPs+4,y-10,7.5,"PASS",true,MUT); y-=14; };
-      need(60); band(false);
+      need(60); // sections flow; the CERT always travels with the section's last lines or readings
+      band(false);
       if (s.warning){ need(18); rect(M,y-16,CW,16,"0.98 0.91 0.91",null); const ww=textW(s.warning,8.5,true); T(M+(CW-ww)/2,y-11,8.5,s.warning,true,RED); y-=16; }
-      if (s.note){ const nl=wrapW(s.note,CW-12,8.5); const h=nl.length*10.5+6; need(h); rect(M,y-h,CW,h,SOFT,LINE); nl.forEach((ln,i)=>T(M+6,y-11-i*10.5,8.5,ln,false,MUT)); y-=h; }
-      if (s.gate){ need(18); const sk=skipped(cl,s), lb=(gateOpt(cl,s)||{}).label||"NOT RECORDED"; rect(M,y-16,CW,16,sk?"0.99 0.95 0.86":"0.93 0.96 0.98",LINE); T(M+5,y-11,8.5,s.gate.question.toUpperCase()+":",true,MUT); T(M+10+textW(s.gate.question.toUpperCase()+":",8.5,true),y-11,8.5,lb,true,sk?"0.66 0.42 0":INK); y-=16;
-        if (sk){ y-=8; continue; } }
+      if (s.note){ const h=noteH(s), nl=wrapW(s.note,CW-12,8.5); need(h); rect(M,y-h,CW,h,SOFT,LINE); nl.forEach((ln,i)=>T(M+6,y-11-i*10.5,8.5,ln,false,MUT)); y-=h; }
+      const sk=skipped(cl,s);
+      if (s.gate){ need(18); const lb=(gateOpt(cl,s)||{}).label||"NOT RECORDED"; rect(M,y-16,CW,16,sk?"0.99 0.95 0.86":"0.93 0.96 0.98",LINE); T(M+5,y-11,8.5,s.gate.question.toUpperCase()+":",true,MUT); T(M+10+textW(s.gate.question.toUpperCase()+":",8.5,true),y-11,8.5,lb+(gateFixed(cl,s)?" (set by "+p.location.question+")":""),true,sk?"0.66 0.42 0":INK); y-=16; }
+      if (sk){ need(18); rect(M,y-18,CW,18,"0.99 0.95 0.86",LINE); T(M+5,y-12.5,9,`LINES ${lineRange(s)}: NOT PERFORMED`,true,"0.66 0.42 0"); y-=18+8; continue; }
+      const rows=rdRows(s), certH=s.cert?20:0;
       if ((s.items||[]).length){
         colHead();
-        for (const it of s.items){ const v=cl.items[it.line]||{}; const dl=wrapW(it.text,cDs-8,8.5), nl=wrapW(v.note||"",cNt-8,8.5); const h=Math.max(dl.length,nl.length)*10.5+6;
-          if (y-h<M+22){ newPage(); band(true); colHead(); } rect(M,y-h,CW,h,null,LINE); T(M+4,y-11,8.5,String(it.line),true); dl.forEach((ln,i)=>T(M+cLn+4,y-11-i*10.5,8.5,ln)); nl.forEach((ln,i)=>T(M+cLn+cDs+4,y-11-i*10.5,8.5,ln,false,"0.11 0.37 0.66")); box(M+CW-cPs+10,y-h/2-6.5,13,!!v.pass); y-=h; }
+        s.items.forEach((it,ix)=>{ const v=cl.items[it.line]||{}, na=itemNA(cl,it); const dl=wrapW(it.text,cDs-8,8.5), nl=na?[`N/A at ${locLabel(cl).toLowerCase()}`]:wrapW(v.note||"",cNt-8,8.5); const h=itH(it);
+          const tail=(ix===s.items.length-1 && !rows.length)?certH:0; // last line travels with the CERT
+          if (y-h-tail<M+22){ newPage(); band(true); colHead(); } rect(M,y-h,CW,h,null,LINE); T(M+4,y-11,8.5,String(it.line),true); dl.forEach((ln,i)=>T(M+cLn+4,y-11-i*10.5,8.5,ln,false,na?MUT:undefined)); nl.forEach((ln,i)=>T(M+cLn+cDs+4,y-11-i*10.5,8.5,ln,false,na?MUT:"0.11 0.37 0.66"));
+          if (na) T(M+CW-cPs+8,y-h/2-3,8,"N/A",true,MUT); else box(M+CW-cPs+10,y-h/2-6.5,13,!!v.pass); y-=h; });
       }
-      if ((s.readings||[]).length){ const gw=(CW-12)/2; let gx=0, rowTop=y, rowH=0;
-        s.readings.forEach((g,gi)=>{ const h=14+g.fields.length*13+4; if (gi%2===0){ need(h+4); rowTop=y; rowH=0; } const x=M+(gi%2)*(gw+12);
+      if ((s.readings||[]).length){ const gw=(CW-12)/2; let rowTop=y, rowH=0;
+        s.readings.forEach((g,gi)=>{ const h=14+g.fields.length*13+4; const ri=Math.floor(gi/2);
+          if (gi%2===0){ const tail=(ri===rows.length-1)?certH:0; if (y-rows[ri]-4-tail<M+22){ newPage(); band(true); } rowTop=y; rowH=0; } const x=M+(gi%2)*(gw+12);
           rect(x,rowTop-h,gw,h,null,LINE); rect(x,rowTop-14,gw,14,SOFT,null); T(x+5,rowTop-10,7.5,g.group,true,MUT);
           g.fields.forEach((f,fi)=>{ const yy=rowTop-14-13*(fi+1)+3; const sp=specTxt(f); T(x+6,yy,8.5,f.label); if (sp) T(x+10+textW(f.label,8.5),yy,7,"("+sp+")",false,MUT); const val=cl.readings[rkey(g,f)]||""; const bad=oos(f,val); TR(x+gw-44,yy,9,bad?"! "+val:val,true,bad?RED:undefined); T(x+gw-38,yy,8,f.unit||"",false,MUT); });
           rowH=Math.max(rowH,h); if (gi%2===1||gi===s.readings.length-1){ y=rowTop-rowH-6; } }); }
@@ -803,7 +829,7 @@ async function buildPdf(j){
       y-=8;
     }
     // comments + signatures (mirrored from the Work Order)
-    const cmt=wrapW(cl.comments||"",CW-12,9.5).slice(0,30); const chh=Math.max(60,cmt.length*12+24); need(chh+120);
+    const cmt=wrapW(cl.comments||"",CW-12,9.5).slice(0,30); const want=Math.max(102,cmt.length*12+24), room=y-(M+22)-120; const chh = room>=want ? want : room>=Math.max(60,cmt.length*12+24) ? Math.floor(room) : want; need(chh+120); // double size when it fits, shrink before spilling a page
     rect(M,y-18,CW,18,"0.44 0.07 0.08",null); T(M+6,y-12.5,10,"TECHNICIAN COMMENTS",true,"1 1 1"); y-=18; rect(M,y-chh+18,CW,chh-18,null,LINE); cmt.forEach((ln,i)=>T(M+6,y-14-i*12,9.5,ln)); y-=chh-10;
     rect(M,y-18,CW,18,"0.44 0.07 0.08",null); T(M+6,y-12.5,10,"SIGNATURE BLOCK",true,"1 1 1"); y-=26;
     sigBox(M,"TECHNICIAN SIGNATURE:",sigT,w.sigTech); sigBox(M+half+8,"CUSTOMER SIGNATURE:",sigC,w.sigCust); y-=104;

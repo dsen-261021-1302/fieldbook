@@ -36,7 +36,7 @@ const S = process.argv[2], OUT = process.argv[3];
   // upload 2 for section 2 and one each for 3..9
   await (await pg.$('[data-upload="2"]')).setInputFiles([S + '/photos/p02_80k.jpg', S + '/photos/p03_80k.jpg']); await pg.waitForFunction(() => FieldBook.current().photos.length === 3, null, { timeout: 20000 });
   const ids = ['B0200-IN','B0200-OUT','B0810','B0480-MM','B0621','B0622','B0914','B0915','B0916','B0917'];
-  for (let i = 0; i < ids.length; i++) { await (await pg.$(`[data-rshoot="${ids[i]}"]`)).setInputFiles(S + `/photos/p${String(i % 10 + 1).padStart(2, '0')}_80k.jpg`); await pg.waitForSelector('#c-full'); await pg.click('#c-full');
+  for (let i = 0; i < ids.length; i++) { await pg.waitForTimeout(250); /* let the checklist finish re-rendering */ await (await pg.$(`[data-rshoot="${ids[i]}"]`)).setInputFiles(S + `/photos/p${String(i % 10 + 1).padStart(2, '0')}_80k.jpg`); await pg.waitForSelector('#c-full'); await pg.click('#c-full');
     await pg.waitForFunction(n => FieldBook.current().photos.length === n, i + 4, { timeout: 20000 }); }
   // check all lines via mark-all, except line 50; certs except 4; readings
   for (let s = 1; s <= 9; s++) { await pg.evaluate(s => document.querySelector(`details[data-sec="${s}"]`).open = true, s); const a = await pg.$(`[data-all="${s}"]`); if (a) { await a.click(); await pg.waitForTimeout(150); } }

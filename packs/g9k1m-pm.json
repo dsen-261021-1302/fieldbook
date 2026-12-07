@@ -5,7 +5,7 @@
  "title": "G9K1M PM Checklist",
  "subtitle": "Toshiba G9000 1000kVA trailer · T1 / T2",
  "kind": "pm",
- "packVersion": "1.0.0",
+ "packVersion": "1.1.0",
  "packDate": "2026-12-07",
  "source": "G9K1MT1T2_PM_Checklist_rev_2026-05-13.pdf (Toshiba 93141-003 §7.4 PM Record with Sure Power additions), restructured 2026-12-07 with Don Senavitis",
  "ppe": "PPE REQUIRED: SAFETY GLASSES, EH SAFETY BOOTS, PROPER GLOVES, AND FLAME-RESISTANT UNIFORM",
@@ -13,16 +13,18 @@
  "sections": [
   {
    "num": 1,
-   "title": "Arrival and Load Coordination",
+   "title": "Start of PM and Load Coordination",
    "warning": "REPORT ANY FAILURE TO THE RENTAL MANAGER ASAP",
    "items": [
     {
      "line": 1,
-     "text": "Coordinate the PM with the customer; agree whether the load stays online for this visit"
+     "text": "Coordinate the PM with the customer; agree whether the load stays online for this visit",
+     "loc": "site"
     },
     {
      "line": 2,
-     "text": "Record the load position on arrival (inverter, static bypass or maintenance bypass) in notes"
+     "text": "Record the load position on arrival (inverter, static bypass or maintenance bypass) in notes",
+     "loc": "site"
     },
     {
      "line": 3,
@@ -256,16 +258,25 @@
     "options": [
      {
       "id": "shop",
-      "label": "Shop"
+      "label": "Shop",
+      "loc": [
+       "shop"
+      ]
      },
      {
       "id": "site-mbp",
-      "label": "Customer site, authorized, load on maintenance bypass"
+      "label": "Customer site, authorized, load on maintenance bypass",
+      "loc": [
+       "site"
+      ]
      },
      {
       "id": "skip",
       "label": "Not performed: load protected online",
-      "skip": true
+      "skip": true,
+      "loc": [
+       "site"
+      ]
      }
     ]
    },
@@ -583,5 +594,19 @@
     "mode": "Sensaphone"
    }
   ]
- }
+ },
+ "location": {
+  "question": "PM location",
+  "options": [
+   {
+    "id": "shop",
+    "label": "Shop"
+   },
+   {
+    "id": "site",
+    "label": "Customer site"
+   }
+  ]
+ },
+ "changes": "1.1.0 (2026-12-07): PM location (Shop / Customer site) asked once; customer lines N/A at the shop; shop sets section 5 conditions automatically. 1.0.0 (2026-12-07): first issue."
 }
