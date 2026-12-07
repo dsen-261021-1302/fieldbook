@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const S = process.argv[2], OUT = process.argv[3];
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell' });
+  const b = await chromium.launch({ ...(process.env.PWCHROME?{executablePath:process.env.PWCHROME}:{}) });
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, acceptDownloads: true });
   const pg = await ctx.newPage(); const errs = [];
   pg.on('pageerror', e => errs.push('pageerror: ' + e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
@@ -18,14 +18,14 @@ const S = process.argv[2], OUT = process.argv[3];
   await pg.fill('#wo-comments', 'Start-up completed — UPS on line. Customer’s load at 50% “nominal”. Ø check OK, 72°F.');
   for (const k of ['sigTech', 'sigCust']) { const c = await pg.$('#' + k + '-pad'); await c.scrollIntoViewIfNeeded(); const bb = await c.boundingBox();
     await pg.mouse.move(bb.x + 20, bb.y + 100); await pg.mouse.down(); for (let i = 0; i < 30; i++) await pg.mouse.move(bb.x + 20 + i * 10, bb.y + 100 + 40 * Math.sin(i / 3)); await pg.mouse.up(); }
-  await pg.waitForTimeout(500);
-  ok((await pg.textContent('#sigCust-date')).startsWith('Signed'), 'both signatures captured');
+  await pg.waitForFunction(() => ['sigTech','sigCust'].every(k => document.getElementById(k + '-date').textContent.startsWith('Signed')), null, { timeout: 10000 }).catch(() => {});
+  ok((await pg.textContent('#sigCust-date')).startsWith('Signed') && (await pg.textContent('#sigTech-date')).startsWith('Signed'), 'both signatures captured');
   await pg.screenshot({ path: OUT + '/02_wo.png', fullPage: true });
   await pg.click('#back'); await pg.waitForSelector('#tiles');
   // add checklist
-  await pg.click('[data-go=addcl]'); ok(await pg.inputValue('#a-asset') === 'TRL052', 'asset prefilled from WO'); await pg.click('#a-go'); await pg.waitForSelector('details.sec');
+  await pg.click('[data-go=addcl]'); await pg.check('input[name=pk][value="g9k1m-sms"]'); ok(await pg.inputValue('#a-asset') === 'TRL052', 'asset prefilled from WO'); await pg.click('#a-go'); await pg.waitForSelector('details.sec');
   ok((await pg.$$('details.sec:not([data-sec=req]):not([data-sec=other])')).length === 9, '9 sections rendered');
-  ok((await pg.$$('[data-pass]')).length === 98, '98 lines rendered');
+  ok((await pg.$$('[data-pass]')).length === 92, '92 lines rendered');
   // section 1: shoot big photo -> crop
   const fi = await pg.$('[data-rshoot="B0100"]'); await fi.setInputFiles(S + '/fbtest/big.jpg'); await pg.waitForSelector('#cbox');
   await pg.waitForTimeout(300); await pg.screenshot({ path: OUT + '/03_crop.png' });
@@ -35,7 +35,7 @@ const S = process.argv[2], OUT = process.argv[3];
   ok(st.length === 1 && st[0].kb <= 80, 'cropped big photo compressed to ' + JSON.stringify(st));
   // upload 2 for section 2 and one each for 3..9
   await (await pg.$('[data-upload="2"]')).setInputFiles([S + '/photos/p02_80k.jpg', S + '/photos/p03_80k.jpg']); await pg.waitForFunction(() => FieldBook.current().photos.length === 3, null, { timeout: 20000 });
-  const ids = ['B0200-IN','B0200-OUT','B0810','B0820','B0821','B0480-MM','B0914','B0915','B0916','B0917'];
+  const ids = ['B0200-IN','B0200-OUT','B0810','B0480-MM','B0621','B0622','B0914','B0915','B0916','B0917'];
   for (let i = 0; i < ids.length; i++) { await (await pg.$(`[data-rshoot="${ids[i]}"]`)).setInputFiles(S + `/photos/p${String(i % 10 + 1).padStart(2, '0')}_80k.jpg`); await pg.waitForSelector('#c-full'); await pg.click('#c-full');
     await pg.waitForFunction(n => FieldBook.current().photos.length === n, i + 4, { timeout: 20000 }); }
   // check all lines via mark-all, except line 50; certs except 4; readings
@@ -47,7 +47,7 @@ const S = process.argv[2], OUT = process.argv[3];
   const rds = await pg.$$('[data-rd]'); for (let i = 0; i < rds.length; i++) await rds[i].fill(String(470 + i));
   await pg.fill('#cl-comments', 'Line 50 open: waiting on customer. Section 4 not certified.');
   await pg.waitForTimeout(600);
-  const prog = await pg.textContent('#v-cl .progress'); ok(prog.includes('97') && prog.includes('CERT 7/8') && prog.includes('17/17') && prog.includes('screen photos 11/16'), 'progress: ' + prog.replace(/\s+/g, ' '));
+  const prog = await pg.textContent('#v-cl .progress'); ok(prog.includes('91') && prog.includes('CERT 7/8') && prog.includes('17/17') && prog.includes('screen photos 11/17'), 'progress: ' + prog.replace(/\s+/g, ' '));
   await pg.screenshot({ path: OUT + '/04_checklist.png' });
   // job photo
   await pg.click('#back'); await pg.click('[data-go=ph]'); await (await pg.$('#ph-shoot')).setInputFiles(S + '/photos/p10_80k.jpg'); await pg.click('#c-full');

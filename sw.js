@@ -1,6 +1,6 @@
 // Sure Power FieldBook service worker: caches the app so it opens with no signal.
-const VERSION = "fb-2026-10-27b";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "packs/g9k1m-sms.json"];
+const VERSION = "fb-2026-12-07a";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "packs/g9k1m-sms.json", "packs/g9k1m-pm.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

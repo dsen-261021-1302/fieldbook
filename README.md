@@ -19,19 +19,20 @@ Open it once with signal after installing. After that it opens anywhere.
 1. **+ New job** → job #, site, assets, technician.
 2. **Work Order**: fill in the fields, the QTY / TYPE / DESCRIPTION rows and comments. The S.P.I. rep and the customer sign with a finger. These two signatures also print on every checklist.
 3. **+ Add checklist**: pick the checklist and the asset #. One checklist per asset.
-4. **Required screen photos** (top of the checklist): take each listed screen. Drag the red corners to crop to the display, or **Use whole photo**. Each row shows the TMEIC screen code and how to get there. Extra photos are optional: use **Extra photo** in any section, and add notes to any photo.
-5. Tick each line, add notes or settings, then tick **CERT** for the section yourself. "Mark all passed" never ticks CERT.
-6. **Photos not permitted at this site** (job screen): turn it on only when the site bans photos, and give the reason. Required screen photos are skipped, and the PDF (page 1) and CSV state the reason.
-7. **Photos** (on the job screen): damage, nameplates, site conditions.
-8. **Send PDF + CSV**. Send as often as you like. Each send is a complete copy of the whole job.
-9. **Job done: clear this job…** only after the final send. Cleared jobs can be restored for 7 days.
+4. **Screen photos** (top of the checklist, all optional): take any of the listed screens. Drag the red corners to crop to the display, or **Use whole photo**. Each row shows the TMEIC screen code and how to get there. Extra photos are optional: use **Extra photo** in any section, and add notes to any photo.
+5. Some sections ask for **test conditions** first (G9K1M PM section 5: shop, or customer site with authorization and load on maintenance bypass). Choose **Not performed** when the load stays online; that section then prints as NOT PERFORMED instead of unchecked lines. Readings with a spec turn red when out of range and print with "!".
+6. Tick each line, add notes or settings, then tick **CERT** for the section yourself. "Mark all passed" never ticks CERT.
+7. **Photos not permitted at this site** (job screen): turn it on only when the site bans photos, and give the reason. Screen photos are skipped, and the PDF (page 1) and CSV state the reason.
+8. **Photos** (on the job screen): damage, nameplates, site conditions.
+9. **Send PDF + CSV**. Send as often as you like. Each send is a complete copy of the whole job.
+10. **Job done: clear this job…** only after the final send. Cleared jobs can be restored for 7 days.
 
 Photos are checked for blur, glare and darkness and saved at **80 kB or less** each, so a full startup with photos is about 1 MB.
 
 ## What's in the files
 
-- **PDF**: the Work Order page (laid out like the Sure Power Work Order), then each checklist with a header on every page, PASS checkmarks, notes, CERT rows, readings, comments and signatures. **Checklist pages carry no photos, so they look the same on every job.** All photos come last (printing optional): required screens in order, with any missing ones marked MISSING, then extra photos tagged to their section, then job photos. Page 1 says which pages are photos. Every page has "page n of N" and the pack version.
-- **CSV**: one row per Work Order field, checklist line (PASS / OPEN), reading, CERT, required screen photo (TAKEN / MISSING) and photo, for Excel and the Trailer History Generator.
+- **PDF**: the Work Order page (laid out like the Sure Power Work Order), then each checklist with a header on every page, PASS checkmarks, notes, CERT rows, readings, comments and signatures. **Checklist pages carry no photos, so they look the same on every job.** All photos come last (printing optional): screen photos taken, in list order, then extra photos tagged to their section, then job photos. Page 1 says which pages are photos. Every page has "page n of N" and the pack version.
+- **CSV**: one row per Work Order field, checklist line (PASS / OPEN), reading, CERT, suggested screen photo (TAKEN / NOT TAKEN), test conditions and photo, for Excel and the Trailer History Generator.
 
 ## Privacy: important
 
@@ -47,7 +48,8 @@ Checklist content lives in `packs/` as data, so a new checklist is a new file, n
 
 | Pack | Checklist | Version |
 |---|---|---|
-| `g9k1m-sms` | G9K1M SMS Startup Checklist, Toshiba G9000 1000 kVA SMS. 16 required screen photos (TMEIC L300 screen tree 3JAA0004, plus UPS FPGA version) | 1.2.0 (2026-10-27) |
+| `g9k1m-sms` | G9K1M SMS Startup Checklist, Toshiba G9000 1000 kVA SMS. 92 lines, 17 suggested screen photos (TMEIC L300 screen tree 3JAA0004) including CONTROL DATA 1/4-4/4 and test-mode SETUP1/SETUP2 | 1.3.0 (2026-12-07) |
+| `g9k1m-pm` | G9K1M PM Checklist, Toshiba G9000 1000 kVA trailer, T1 / T2. 6 sections, 47 lines; firmware record, SOC, shop / maintenance-bypass tests with test conditions, Sentinel zone map. 11 suggested photos | 1.0.0 (2026-12-07) |
 
 Planned: G9000 225 / 500 kVA SMS, Toshiba standalone, Vertiv / NPower PM, load test.
 
@@ -57,6 +59,7 @@ Enter job # **LTCOLUMBO** to create a synthetic demo job (fake screens, fake rea
 
 ## Change log
 
+- **0.2.4 · 2026-12-07**: New **G9K1M PM** pack 1.0.0. All photos optional (no MISSING warnings or placeholders). Section test conditions (shop / maintenance bypass / not performed). Readings can carry a spec (red when out of range, "!" in the PDF), and text or choice fields. Startup pack 1.3.0: software-version lines and screens moved to the PM; CONTROL DATA 1/4-4/4 screens added. PDF prints ≥, Ω and → correctly.
 - **0.2.3 · 2026-10-27**: G9K1M pack 1.2.0 adds the required screen **Software Version (UPS FPGA)** (16 required screens).
 
 - **0.2.2 · 2026-10-27**: Every photo of a required screen is shown (not just the first), so any can be opened and deleted. New **Other photos** list on each checklist. **Move to…** on every photo: another required screen, a section, or job photos.

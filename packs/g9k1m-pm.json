@@ -1,0 +1,587 @@
+{
+ "format": "SurePower.FieldBook.Pack.v1",
+ "id": "g9k1m-pm",
+ "family": "Toshiba trailers",
+ "title": "G9K1M PM Checklist",
+ "subtitle": "Toshiba G9000 1000kVA trailer · T1 / T2",
+ "kind": "pm",
+ "packVersion": "1.0.0",
+ "packDate": "2026-12-07",
+ "source": "G9K1MT1T2_PM_Checklist_rev_2026-05-13.pdf (Toshiba 93141-003 §7.4 PM Record with Sure Power additions), restructured 2026-12-07 with Don Senavitis",
+ "ppe": "PPE REQUIRED: SAFETY GLASSES, EH SAFETY BOOTS, PROPER GLOVES, AND FLAME-RESISTANT UNIFORM",
+ "certText": "By checking this box, I certify all checks were completed. Unchecked items must be explained in the Notes section.",
+ "sections": [
+  {
+   "num": 1,
+   "title": "Arrival and Load Coordination",
+   "warning": "REPORT ANY FAILURE TO THE RENTAL MANAGER ASAP",
+   "items": [
+    {
+     "line": 1,
+     "text": "Coordinate the PM with the customer; agree whether the load stays online for this visit"
+    },
+    {
+     "line": 2,
+     "text": "Record the load position on arrival (inverter, static bypass or maintenance bypass) in notes"
+    },
+    {
+     "line": 3,
+     "text": "Review the UPS event history and alarms before starting work"
+    }
+   ],
+   "readings": [
+    {
+     "group": "UNIT",
+     "fields": [
+      {
+       "label": "Trailer rating",
+       "unit": "",
+       "type": "choice",
+       "options": [
+        "T1 (5-inch screen)",
+        "T2 (10-inch screen)"
+       ]
+      }
+     ]
+    }
+   ],
+   "cert": true
+  },
+  {
+   "num": 2,
+   "title": "Cleaning and Physical Inspection",
+   "items": [
+    {
+     "line": 4,
+     "text": "System cleaning (note Good or Cleaned)"
+    },
+    {
+     "line": 5,
+     "text": "Maintenance bypass cabinet: appearance inspection"
+    },
+    {
+     "line": 6,
+     "text": "Maintenance bypass cabinet: internal inspection"
+    },
+    {
+     "line": 7,
+     "text": "UPS: appearance inspection"
+    },
+    {
+     "line": 8,
+     "text": "UPS: internal inspection"
+    },
+    {
+     "line": 9,
+     "text": "UPS: control circuit inspection"
+    },
+    {
+     "line": 10,
+     "text": "DC breaker cabinet: appearance inspection"
+    },
+    {
+     "line": 11,
+     "text": "DC breaker cabinet: internal inspection"
+    },
+    {
+     "line": 12,
+     "text": "Change air filters"
+    },
+    {
+     "line": 13,
+     "text": "Verify UPS breaker settings: RIB, BIB, MBB and MIB at Ir = 1, tr = 4, Ii = 10"
+    }
+   ],
+   "cert": true
+  },
+  {
+   "num": 3,
+   "title": "Electrical Readings",
+   "note": "Battery SOC, 12HX540-FR (40 blocks): 100% = 513.6 VDC (12.84 V/block); 80% = 501.6–506.4 VDC (12.54–12.66 V/block). Below 508 VDC the batteries need a charge.",
+   "items": [
+    {
+     "line": 14,
+     "text": "AC input voltage line to line within 408–552 VAC (480 VAC ±15%)"
+    },
+    {
+     "line": 15,
+     "text": "Battery voltage online (float) within 540–545 VDC"
+    },
+    {
+     "line": 16,
+     "text": "Lowest battery string at rest recorded; charge any string below 508 VDC"
+    }
+   ],
+   "readings": [
+    {
+     "group": "AC INPUT (LINE TO LINE)",
+     "fields": [
+      {
+       "label": "A-B",
+       "unit": "VAC",
+       "min": 408,
+       "max": 552
+      },
+      {
+       "label": "B-C",
+       "unit": "VAC",
+       "min": 408,
+       "max": 552
+      },
+      {
+       "label": "C-A",
+       "unit": "VAC",
+       "min": 408,
+       "max": 552
+      }
+     ]
+    },
+    {
+     "group": "BATTERY",
+     "fields": [
+      {
+       "label": "Float, online",
+       "unit": "VDC",
+       "min": 540,
+       "max": 545
+      },
+      {
+       "label": "Lowest string, at rest",
+       "unit": "VDC",
+       "min": 508
+      }
+     ]
+    }
+   ],
+   "cert": true
+  },
+  {
+   "num": 4,
+   "title": "Firmware, Data and Records",
+   "note": "Record only. Firmware is updated in the shop. A field update happens only when absolutely necessary and only with the Technical Director's approval.",
+   "items": [
+    {
+     "line": 17,
+     "text": "Record all software versions and the bypass UP1 board part number below"
+    },
+    {
+     "line": 18,
+     "text": "Firmware not updated, or updated in the shop, or field update approved by the Technical Director (note which, and who approved)"
+    },
+    {
+     "line": 19,
+     "text": "Thumb drives installed (T1: SD card on back of display; T2: USB port on N002/N0031 board)"
+    }
+   ],
+   "readings": [
+    {
+     "group": "CONTROL (SH)",
+     "fields": [
+      {
+       "label": "Bypass",
+       "unit": "",
+       "type": "text"
+      },
+      {
+       "label": "UPS #1",
+       "unit": "",
+       "type": "text"
+      },
+      {
+       "label": "UPS #2",
+       "unit": "",
+       "type": "text"
+      },
+      {
+       "label": "UPS #3",
+       "unit": "",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "group": "GA CONTROL (FPGA)",
+     "fields": [
+      {
+       "label": "Bypass",
+       "unit": "",
+       "type": "text"
+      },
+      {
+       "label": "UPS #1",
+       "unit": "",
+       "type": "text"
+      },
+      {
+       "label": "UPS #2",
+       "unit": "",
+       "type": "text"
+      },
+      {
+       "label": "UPS #3",
+       "unit": "",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "group": "BYPASS",
+     "fields": [
+      {
+       "label": "LCD display",
+       "unit": "",
+       "type": "text"
+      },
+      {
+       "label": "Setup file",
+       "unit": "",
+       "type": "text"
+      },
+      {
+       "label": "UP1 board P/N",
+       "unit": "",
+       "type": "text"
+      }
+     ]
+    }
+   ],
+   "cert": true
+  },
+  {
+   "num": 5,
+   "title": "Shop / Maintenance Bypass Tests",
+   "warning": "SHOP ONLY, OR CUSTOMER SITE WITH AUTHORIZATION AND THE LOAD ON MAINTENANCE BYPASS",
+   "gate": {
+    "question": "Test conditions",
+    "options": [
+     {
+      "id": "shop",
+      "label": "Shop"
+     },
+     {
+      "id": "site-mbp",
+      "label": "Customer site, authorized, load on maintenance bypass"
+     },
+     {
+      "id": "skip",
+      "label": "Not performed: load protected online",
+      "skip": true
+     }
+    ]
+   },
+   "items": [
+    {
+     "line": 20,
+     "text": "With no power applied, measure the static switch SCR resistance on all 3 SCRs: each above 100 kΩ, none shorted or low"
+    },
+    {
+     "line": 21,
+     "text": "Transfer test: inverter to bypass"
+    },
+    {
+     "line": 22,
+     "text": "Transfer test: bypass to inverter"
+    },
+    {
+     "line": 23,
+     "text": "Transfer test: inverter to bypass on fault"
+    },
+    {
+     "line": 24,
+     "text": "Start and stop operation check (five times)"
+    },
+    {
+     "line": 25,
+     "text": "AC input failure: \"BATTERY OP.\" LED on"
+    },
+    {
+     "line": 26,
+     "text": "AC input failure: audible alarm (intermittent)"
+    },
+    {
+     "line": 27,
+     "text": "AC input failure: no interruption of output voltage"
+    },
+    {
+     "line": 28,
+     "text": "AC input failure: inverter output line to line within 475.2–484.8 VAC (480 VAC ±1%)"
+    },
+    {
+     "line": 29,
+     "text": "AC input failure: battery voltage P-N within 400–545 VDC"
+    },
+    {
+     "line": 30,
+     "text": "EPO test: REPO (EPO button on the trailer wall)"
+    }
+   ],
+   "readings": [
+    {
+     "group": "SCR RESISTANCE (NO POWER)",
+     "fields": [
+      {
+       "label": "SCR 1",
+       "unit": "kΩ",
+       "min": 100
+      },
+      {
+       "label": "SCR 2",
+       "unit": "kΩ",
+       "min": 100
+      },
+      {
+       "label": "SCR 3",
+       "unit": "kΩ",
+       "min": 100
+      }
+     ]
+    },
+    {
+     "group": "INVERTER OUTPUT ON BATTERY (L-L)",
+     "fields": [
+      {
+       "label": "A-B",
+       "unit": "VAC",
+       "min": 475.2,
+       "max": 484.8
+      },
+      {
+       "label": "B-C",
+       "unit": "VAC",
+       "min": 475.2,
+       "max": 484.8
+      },
+      {
+       "label": "C-A",
+       "unit": "VAC",
+       "min": 475.2,
+       "max": 484.8
+      }
+     ]
+    },
+    {
+     "group": "BATTERY ON DISCHARGE",
+     "fields": [
+      {
+       "label": "P-N",
+       "unit": "VDC",
+       "min": 400,
+       "max": 545
+      }
+     ]
+    }
+   ],
+   "cert": true
+  },
+  {
+   "num": 6,
+   "title": "Remote Alarms and Sentinel",
+   "note": "Test each alarm to the Sentinel through the UPS maintenance-mode output port (TN21-25) or by actual operation.",
+   "items": [
+    {
+     "line": 31,
+     "text": "Zone 1: HVAC Summary"
+    },
+    {
+     "line": 32,
+     "text": "Zone 2: HVAC 1 Refrigerant Alarm"
+    },
+    {
+     "line": 33,
+     "text": "Zone 3: Load on Bypass (UPS OUT 1, TB 3&4)"
+    },
+    {
+     "line": 34,
+     "text": "Zone 4: HVAC 2 Refrigerant Alarm"
+    },
+    {
+     "line": 35,
+     "text": "Zone 5: Battery Operation (UPS OUT 3, TB 7&8)"
+    },
+    {
+     "line": 36,
+     "text": "Zone 6: Converter Operation (UPS OUT 4, TB 9&10)"
+    },
+    {
+     "line": 37,
+     "text": "Zone 7: HVAC 3 Refrigerant Alarm"
+    },
+    {
+     "line": 38,
+     "text": "Zone 8: Overload (UPS OUT 6, TB 13&14)"
+    },
+    {
+     "line": 39,
+     "text": "Zone 9: Trailer Summary (wired to Output 1)"
+    },
+    {
+     "line": 40,
+     "text": "Zone 10: UPS Summary (UPS OUT 8 Total Alarm, TB 17&18)"
+    },
+    {
+     "line": 41,
+     "text": "Zone 11: Inside Temperature (analog sensor)"
+    },
+    {
+     "line": 42,
+     "text": "Zone 12: HVAC 4 Refrigerant Alarm (only when 4 HVAC units exist; note N/A otherwise)"
+    },
+    {
+     "line": 43,
+     "text": "Modbus is working and shows values; screenshot the values and send with the report"
+    },
+    {
+     "line": 44,
+     "text": "RemotEye 4 (RMI4) firmware is 1.18 or higher"
+    },
+    {
+     "line": 45,
+     "text": "Sensaphone Sentinel firmware is 1.8.22 or higher"
+    },
+    {
+     "line": 46,
+     "text": "Sentinel 12 VDC battery: input-fail test passed (pull the plug); replace if over 3 years old"
+    },
+    {
+     "line": 47,
+     "text": "Sentinel internal batteries: record voltages if there is no date-code label; replace if over 5 years old and put a replaced-date sticker on the outside of the Sentinel"
+    }
+   ],
+   "readings": [
+    {
+     "group": "FIRMWARE",
+     "fields": [
+      {
+       "label": "RemotEye 4 (RMI4)",
+       "unit": "",
+       "type": "text"
+      },
+      {
+       "label": "Sentinel",
+       "unit": "",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "group": "SENTINEL 12 VDC BATTERY",
+     "fields": [
+      {
+       "label": "Voltage",
+       "unit": "VDC"
+      },
+      {
+       "label": "Date code",
+       "unit": "",
+       "type": "text"
+      },
+      {
+       "label": "Replaced",
+       "unit": "",
+       "type": "choice",
+       "options": [
+        "No",
+        "Yes"
+       ]
+      }
+     ]
+    },
+    {
+     "group": "SENTINEL INTERNAL BATTERIES",
+     "fields": [
+      {
+       "label": "3 V battery",
+       "unit": "VDC"
+      },
+      {
+       "label": "4.8 V battery",
+       "unit": "VDC"
+      },
+      {
+       "label": "Replaced",
+       "unit": "",
+       "type": "choice",
+       "options": [
+        "No",
+        "Yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "cert": true
+  }
+ ],
+ "photos": {
+  "note": "Suggested photos. All photos are optional.",
+  "source": "TMEIC L300 LCD Screen Tree, DWG 3JAA0004 (2014-03-10)",
+  "required": [
+   {
+    "id": "B0100",
+    "name": "Main",
+    "path": "MAIN tab",
+    "mode": "Normal mode"
+   },
+   {
+    "id": "B0200-IN",
+    "name": "Measurement [Input]",
+    "path": "MEASUREMENT tab",
+    "mode": "Normal mode"
+   },
+   {
+    "id": "B0200-OUT",
+    "name": "Measurement [Output]",
+    "path": "MEASUREMENT tab → OUTPUT",
+    "mode": "Normal mode"
+   },
+   {
+    "id": "B0820",
+    "name": "Software Version",
+    "path": "VERSION tab → SOFTWARE VERSION",
+    "mode": "Maintenance mode"
+   },
+   {
+    "id": "B0821",
+    "name": "Software Version (UPS)",
+    "path": "SOFTWARE VERSION → DETAIL",
+    "mode": "Maintenance mode"
+   },
+   {
+    "id": "B0821-FPGA",
+    "name": "Software Version (UPS FPGA)",
+    "path": "SOFTWARE VERSION → DETAIL, then tap SH to switch to FPGA",
+    "mode": "Maintenance mode"
+   },
+   {
+    "id": "CB-RIB",
+    "name": "RIB trip unit",
+    "path": "Breaker trip unit settings",
+    "mode": "Breakers"
+   },
+   {
+    "id": "CB-BIB",
+    "name": "BIB trip unit",
+    "path": "Breaker trip unit settings",
+    "mode": "Breakers"
+   },
+   {
+    "id": "CB-MBB",
+    "name": "MBB trip unit",
+    "path": "Breaker trip unit settings",
+    "mode": "Breakers"
+   },
+   {
+    "id": "CB-MIB",
+    "name": "MIB trip unit",
+    "path": "Breaker trip unit settings",
+    "mode": "Breakers"
+   },
+   {
+    "id": "MODBUS",
+    "name": "Modbus values",
+    "path": "Sensaphone web page screenshot",
+    "mode": "Sensaphone"
+   }
+  ]
+ }
+}

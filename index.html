@@ -128,6 +128,13 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 .rg label{display:grid;grid-template-columns:minmax(0,1fr) 92px 40px;gap:6px;align-items:center;font-size:14.5px}
 .rg input{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--steel);padding:8px;font-size:16px;font-variant-numeric:tabular-nums;min-width:0}
 .rg .u{font:600 11.5px var(--f-mono);color:var(--muted)}
+.rg select{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--steel);padding:8px;font-size:16px;min-width:0}
+.rg .sp{grid-column:1/-1;margin-top:-4px;font:500 11px var(--f-mono);color:var(--muted)}
+.rg input.oos{border-color:#b51f24;background:#fdeaea;color:#8a1216}
+.secnote{background:var(--steel);border-left:3px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13.5px}
+.gate{display:grid;gap:6px;background:#eef4fb;border:1px solid #b9cde4;border-radius:8px;padding:10px}
+.gate select{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:16px;background:#fff}
+.gate .np{font-weight:700;color:#8a5a00}
 .linkbtn{background:none;border:0;color:var(--info);font-weight:600;font-size:14px;cursor:pointer;padding:6px 0;text-align:left}
 /* work order */
 .wo-rows{display:grid;gap:6px}
@@ -214,9 +221,9 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 <script>
 (() => {
 "use strict";
-const VERSION = "0.2.3";
-const VDATE = "2026-10-26";
-const PACK_FILES = ["packs/g9k1m-sms.json"];
+const VERSION = "0.2.4";
+const VDATE = "2026-12-07";
+const PACK_FILES = ["packs/g9k1m-sms.json", "packs/g9k1m-pm.json"];
 const PHOTO_MAX = 80*1024;
 const KEEP_MS = 7*864e5;
 const $ = id => document.getElementById(id);
@@ -254,6 +261,9 @@ const urls=new Map();
 async function urlFor(id){ if (urls.has(id)) return urls.get(id); const b=await db.getBlob(id); if (!b) return ""; const u=URL.createObjectURL(b); urls.set(id,u); return u; }
 let saveT=null;
 function saveSoon(){ if (!cur) return; cur.dirtyAt=Date.now(); clearTimeout(saveT); saveT=setTimeout(()=>db.saveJob(cur),350); }
+function saveNow(){ if (!cur || !saveT) return; clearTimeout(saveT); saveT=null; db.saveJob(cur); }
+document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState==="hidden") saveNow(); });
+window.addEventListener("pagehide", saveNow);
 
 // ---------- packs ----------
 const PACKS={};
@@ -340,13 +350,19 @@ const reqList = cl => ((PACKS[cl.pack].photos||{}).required||[]);
 function changedSinceSend(j){ const last=j.sends.length?j.sends[j.sends.length-1].at:0; return (j.dirtyAt||j.updated) > last+1000; }
 function clStats(j, cl){
   const p=PACKS[cl.pack]; let items=0, done=0, certs=0, certDone=0, rd=0, rdDone=0;
-  p.sections.forEach(s=>{ (s.items||[]).forEach(i=>{ items++; if (cl.items[i.line]&&cl.items[i.line].pass) done++; });
+  p.sections.forEach(s=>{ if (skipped(cl,s)) return; (s.items||[]).forEach(i=>{ items++; if (cl.items[i.line]&&cl.items[i.line].pass) done++; });
     if (s.cert){ certs++; if (cl.cert[s.num]) certDone++; }
     (s.readings||[]).forEach(g=>g.fields.forEach(f=>{ rd++; if ((cl.readings[rkey(g,f)]||"").trim()) rdDone++; })); });
   const req=reqList(cl), reqDone=req.filter(r=>reqPhotos(j,cl.id,r.id).length).length, extra=j.photos.filter(p=>p.cl===cl.id&&!p.req).length;
   return {items,done,certs,certDone,rd,rdDone,req:req.length,reqDone,extra};
 }
 const rkey = (g,f) => g.group+"|"+f.label+"|"+f.unit;
+const gateOf = (cl,s) => s.gate ? ((cl.gates||{})[s.num]||"") : "";
+const gateOpt = (cl,s) => s.gate ? s.gate.options.find(o=>o.id===gateOf(cl,s)) : null;
+const skipped = (cl,s) => !!(gateOpt(cl,s)||{}).skip;
+const numv = v => { const x=parseFloat(String(v??"").replace(/,/g,"")); return isFinite(x)?x:null; };
+const oos = (f,v) => { if (f.type || (f.min==null && f.max==null)) return false; const x=numv(v); return x!=null && ((f.min!=null&&x<f.min)||(f.max!=null&&x>f.max)); };
+const specTxt = f => f.min!=null&&f.max!=null ? `${f.min}–${f.max}` : f.min!=null ? `≥ ${f.min}` : f.max!=null ? `≤ ${f.max}` : "";
 function woStats(j){ const all=WO_LEFT.concat(WO_RIGHT); const filled=all.filter(([k])=>(j.wo[k]||"").trim()).length; return {filled,total:all.length,signed:!!(j.wo.sigTech&&j.wo.sigCust)}; }
 
 // ---------- new job ----------
@@ -391,7 +407,7 @@ function renderJob(){
   tiles.push(`<button class="tile photos" type="button" data-go="ph"><b>Photos</b><span class="s">${gp} job photo${gp===1?"":"s"} · damage, site, anything else</span></button>`);
   $("tiles").innerHTML=tiles.join("");
   const np=j.noPhotos||{};
-  $("jnoph").innerHTML = `<label style="display:flex;gap:12px;align-items:center;cursor:pointer"><input class="chk" type="checkbox" id="np-on" ${np.on?"checked":""} aria-label="Photos not permitted at this site"><span><b>Photos not permitted at this site</b><br><span class="small muted">Turn on only when the site does not allow photos. Required screen photos are then skipped, and the PDF and CSV say why.</span></span></label>
+  $("jnoph").innerHTML = `<label style="display:flex;gap:12px;align-items:center;cursor:pointer"><input class="chk" type="checkbox" id="np-on" ${np.on?"checked":""} aria-label="Photos not permitted at this site"><span><b>Photos not permitted at this site</b><br><span class="small muted">Turn on only when the site does not allow photos. Screen photos are then skipped, and the PDF and CSV say why.</span></span></label>
     ${np.on?`<div class="fld"><label for="np-why">Reason (required)</label><input id="np-why" value="${esc(np.reason||"")}" placeholder="e.g. Customer policy: no phones/photos on the data floor" autocomplete="off"></div>
     <div class="fld"><label for="np-who">Who said so (optional)</label><input id="np-who" value="${esc(np.who||"")}" placeholder="Name / title" autocomplete="off"></div>`:""}`;
 }
@@ -449,9 +465,14 @@ $("v-wo").addEventListener("click", async e=>{ const t=e.target;
 
 // ---------- Checklist ----------
 function openCL(id){ curCl=cur.checklists.find(c=>c.id===id); if (!curCl) return; setView("cl"); setTitle(PACKS[curCl.pack].title, curCl.asset||jobTitle(cur)); renderCL(); }
-function secStatus(cl,s){ const its=s.items||[]; const done=its.filter(i=>cl.items[i.line]&&cl.items[i.line].pass).length; const rd=(s.readings||[]).reduce((n,g)=>n+g.fields.filter(f=>(cl.readings[rkey(g,f)]||"").trim()).length,0), rt=(s.readings||[]).reduce((n,g)=>n+g.fields.length,0);
+function secStatus(cl,s){ if (skipped(cl,s)) return {txt:"NOT PERFORMED", ph:photosFor(cur,cl.id,s.num).length, full:true}; const its=s.items||[]; const done=its.filter(i=>cl.items[i.line]&&cl.items[i.line].pass).length; const rd=(s.readings||[]).reduce((n,g)=>n+g.fields.filter(f=>(cl.readings[rkey(g,f)]||"").trim()).length,0), rt=(s.readings||[]).reduce((n,g)=>n+g.fields.length,0);
   const ph=photosFor(cur,cl.id,s.num).length; const full = its.length ? (done===its.length && (!s.cert||cl.cert[s.num])) : rd===rt;
   return {txt: its.length?`${done}/${its.length}${s.cert?(cl.cert[s.num]?" · CERT ✓":" · CERT"):""}`:`${rd}/${rt}`, ph, full}; }
+function fieldHtml(cl,g,f){ const k=rkey(g,f), v=cl.readings[k]||"";
+  const ctl = f.type==="choice" ? `<select data-rd="${esc(k)}"><option value=""></option>${f.options.map(o=>`<option ${v===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`
+    : `<input type="text" ${f.type==="text"?'autocapitalize="characters" autocomplete="off"':'inputmode="decimal"'} data-rd="${esc(k)}" ${f.min!=null?`data-min="${f.min}"`:""} ${f.max!=null?`data-max="${f.max}"`:""} class="${oos(f,v)?"oos":""}" value="${esc(v)}">`;
+  const sp=specTxt(f);
+  return `<label>${esc(f.label)}${ctl}<span class="u">${esc(f.unit||"")}</span>${sp?`<span class="sp">spec ${esc(sp)} ${esc(f.unit||"")}</span>`:""}</label>`; }
 async function renderCL(){
   const cl=curCl, p=PACKS[cl.pack], st=clStats(cur,cl);
   const open = new Set([...document.querySelectorAll("#v-cl details[open]")].map(d=>d.dataset.sec));
@@ -461,26 +482,28 @@ async function renderCL(){
       <summary><b>${s.num}. ${esc(s.title)}</b><span class="st${ss.full?" done":""}">${esc(ss.txt)} · 📷${ss.ph}</span></summary>
       <div class="secbody">
         ${s.warning?`<div class="warnbox">${esc(s.warning)}</div>`:""}
-        <div class="secphotos">${thumbs}
+        ${s.note?`<div class="secnote">${esc(s.note)}</div>`:""}
+        ${s.gate?`<label class="gate"><b>${esc(s.gate.question)}</b><select data-gate="${s.num}"><option value="">Choose…</option>${s.gate.options.map(o=>`<option value="${esc(o.id)}" ${gateOf(cl,s)===o.id?"selected":""}>${esc(o.label)}</option>`).join("")}</select>${skipped(cl,s)?`<span class="np">This section is recorded as not performed. Nothing below is needed.</span>`:""}</label>`:""}
+        ${skipped(cl,s)?"":`<div class="secphotos">${thumbs}
           <label class="camb up">📷 Extra photo<input type="file" accept="image/*" capture="environment" data-shoot="${s.num}"></label>
           <label class="camb up">Upload<input type="file" accept="image/*" multiple data-upload="${s.num}"></label><span class="small muted">Optional. Prints at the end of the PDF, tagged to this section.</span></div>
         ${(s.items||[]).length?`<div class="items">${s.items.map(i=>{ const v=cl.items[i.line]||{};
           return `<div class="it${v.pass?" done":""}"><span class="ln">${i.line}</span><span class="tx">${esc(i.text)}</span><input class="nt" type="text" data-note="${i.line}" value="${esc(v.note||"")}" placeholder="Notes / setting" aria-label="Notes line ${i.line}"><input class="chk" type="checkbox" data-pass="${i.line}" ${v.pass?"checked":""} aria-label="Pass line ${i.line}"></div>`; }).join("")}</div>
           <button class="linkbtn" type="button" data-all="${s.num}">Mark all ${s.items.length} lines passed</button>`:""}
-        ${(s.readings||[]).length?`<div class="rgrid">${s.readings.map(g=>`<div class="rg"><h4>${esc(g.group)}</h4>${g.fields.map(f=>`<label>${esc(f.label)}<input type="text" inputmode="decimal" data-rd="${esc(rkey(g,f))}" value="${esc(cl.readings[rkey(g,f)]||"")}"><span class="u">${esc(f.unit)}</span></label>`).join("")}</div>`).join("")}</div>`:""}
-        ${s.cert?`<label class="cert"><span><b>CERT</b><br><span class="small">${esc(p.certText)}</span></span><input class="chk" type="checkbox" data-cert="${s.num}" ${cl.cert[s.num]?"checked":""} aria-label="Certify section ${s.num}"></label>`:""}
+        ${(s.readings||[]).length?`<div class="rgrid">${s.readings.map(g=>`<div class="rg"><h4>${esc(g.group)}</h4>${g.fields.map(f=>fieldHtml(cl,g,f)).join("")}</div>`).join("")}</div>`:""}
+        ${s.cert?`<label class="cert"><span><b>CERT</b><br><span class="small">${esc(p.certText)}</span></span><input class="chk" type="checkbox" data-cert="${s.num}" ${cl.cert[s.num]?"checked":""} aria-label="Certify section ${s.num}"></label>`:""}`}
       </div></details>`; }));
   const req=reqList(cl); let lastMode="";
   const reqRows=(await Promise.all(req.map(async r=>{ const ps=reqPhotos(cur,cl.id,r.id); const head=r.mode!==lastMode?`<div class="modeh">${esc(r.mode)}</div>`:""; lastMode=r.mode;
     const ths=ps.length?(await Promise.all(ps.map(async (x,i)=>`<button class="th${x.q&&!x.q.ok?" warn":""}" type="button" data-ph="${x.id}" style="background-image:url('${await urlFor(x.id)}')" aria-label="${esc(r.name)} photo ${i+1}"></button>`))).join(""):`<span class="ph0">📷</span>`;
     return head+`<div class="req"><span><b>${esc(r.name)}</b><span class="pth">${esc(r.id.replace(/-.*/,""))} · ${esc(r.path)}${ps.length>1?` · ${ps.length} photos`:""}</span></span>
       <span class="acts"><label class="camb${ps.length?" up":""}">${ps.length?"Add":"Take"}<input type="file" accept="image/*" capture="environment" data-rshoot="${esc(r.id)}"></label><label class="camb up">⇪<input type="file" accept="image/*" data-rup="${esc(r.id)}" aria-label="Upload ${esc(r.name)}"></label></span><div class="strip">${ths}</div></div>`; }))).join("");
-  const reqHtml = req.length && noPh(cur) ? `<div class="banner warn"><b>Required screen photos skipped.</b> ${esc(noPhText(cur))}. Change this on the job screen.</div>` : req.length ? `<details class="sec" data-sec="req" ${open.has("req")||!open.size?"open":""}><summary><b>Required screen photos</b><span class="st${st.reqDone===st.req?" done":""}" id="reqst">${st.reqDone}/${st.req}</span></summary>
-    <div class="secbody"><p class="small muted" style="margin:0">The minimum for this checklist. Crop each to the display. These print at the end of the PDF, in this order, after the checklist pages.</p><div>${reqRows}</div></div></details>` : "";
+  const reqHtml = req.length && noPh(cur) ? `<div class="banner warn"><b>Screen photos skipped.</b> ${esc(noPhText(cur))}. Change this on the job screen.</div>` : req.length ? `<details class="sec" data-sec="req" ${open.has("req")||!open.size?"open":""}><summary><b>Screen photos (optional)</b><span class="st${st.reqDone===st.req?" done":""}" id="reqst">${st.reqDone}/${st.req}</span></summary>
+    <div class="secbody"><p class="small muted" style="margin:0">Suggested screens for this checklist. All photos are optional. Crop each to the display. These print at the end of the PDF, in this order, after the checklist pages.</p><div>${reqRows}</div></div></details>` : "";
   const others=cur.photos.filter(x=>x.cl===cl.id&&!x.req);
   const otherRows=(await Promise.all(others.map(async x=>`<div class="oph"><button class="th${x.q&&!x.q.ok?" warn":""}" type="button" data-ph="${x.id}" style="background-image:url('${await urlFor(x.id)}')" aria-label="Other photo"></button><span class="small">${esc(photoLabel(cur,x))}<br><span class="muted">${esc(stamp(x.at))}${x.caption?" · "+esc(x.caption):""}</span></span></div>`))).join("");
   const otherHtml = `<details class="sec" data-sec="other" ${open.has("other")?"open":""}><summary><b>Other photos</b><span class="st">${others.length}</span></summary><div class="secbody">
-    <p class="small muted" style="margin:0">Extra photos for this checklist, tagged to a section. They print after the required screens. Tap one to add notes, move or delete it.</p>
+    <p class="small muted" style="margin:0">Extra photos for this checklist, tagged to a section. They print after the screen photos. Tap one to add notes, move or delete it.</p>
     <div>${otherRows||'<span class="small muted">None yet. Use 📷 Extra photo in any section.</span>'}</div></div></details>`;
   $("v-cl").innerHTML = `
     <div class="progress"><div class="row"><span><b>${st.done}</b> of ${st.items} checked · CERT ${st.certDone}/${st.certs}</span><span>${noPh(cur)?"photos not permitted":`screen photos ${st.reqDone}/${st.req}`} · readings ${st.rdDone}/${st.rd}</span></div><span class="meter"><i style="width:${Math.round(100*st.done/Math.max(1,st.items))}%"></i></span></div>
@@ -501,13 +524,14 @@ function refreshCLHeader(){ const st=clStats(cur,curCl); const pr=document.query
 $("v-cl").addEventListener("change", async e=>{ const t=e.target, cl=curCl;
   if (t.dataset.pass){ const v=cl.items[t.dataset.pass]||(cl.items[t.dataset.pass]={}); v.pass=t.checked; t.closest(".it").classList.toggle("done",t.checked); saveSoon(); refreshCLHeader(); }
   if (t.dataset.cert){ cl.cert[t.dataset.cert]=t.checked; saveSoon(); refreshCLHeader(); }
+  if (t.dataset.gate){ (cl.gates||(cl.gates={}))[t.dataset.gate]=t.value; saveSoon(); renderCL(); return; }
   if ((t.dataset.rshoot||t.dataset.rup) && t.files.length){ const f=t.files[0]; t.value=""; const sec=PACKS[cl.pack].sections; cropFlow(f, {cl:cl.id, sec:null, req:t.dataset.rshoot||t.dataset.rup}); return; }
   if (t.dataset.shoot && t.files.length){ const f=t.files[0]; t.value=""; cropFlow(f, {cl:cl.id, sec:+t.dataset.shoot}); }
   if (t.dataset.upload && t.files.length){ const fs=[...t.files]; t.value=""; if (fs.length===1) cropFlow(fs[0],{cl:cl.id,sec:+t.dataset.upload}); else { busy(true,"Adding photos…"); for (const f of fs) await addPhoto(f,null,{cl:cl.id,sec:+t.dataset.upload}); busy(false); renderCL(); toast(`Added ${fs.length} photos`); } }
 });
 $("v-cl").addEventListener("input", e=>{ const t=e.target, cl=curCl;
   if (t.dataset.note){ const v=cl.items[t.dataset.note]||(cl.items[t.dataset.note]={}); v.note=t.value; saveSoon(); }
-  if (t.dataset.rd!==undefined){ cl.readings[t.dataset.rd]=t.value; saveSoon(); refreshCLHeader(); }
+  if (t.dataset.rd!==undefined){ cl.readings[t.dataset.rd]=t.value; if (t.tagName==="INPUT") t.classList.toggle("oos", oos({min:t.dataset.min!=null?+t.dataset.min:null, max:t.dataset.max!=null?+t.dataset.max:null}, t.value)); saveSoon(); refreshCLHeader(); }
   if (t.id==="cl-asset"){ cl.asset=t.value.toUpperCase(); saveSoon(); }
   if (t.id==="cl-comments"){ cl.comments=t.value; saveSoon(); }
 });
@@ -644,12 +668,12 @@ $("sheet").addEventListener("change", async e=>{ const t=e.target;
 
 // ---------- send: one PDF + one CSV ----------
 const safe = s => String(s||"").trim().replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g," ").slice(0,70);
-function baseName(j){ const kinds=[...new Set(j.checklists.map(c=>PACKS[c.pack].kind))]; const kind=kinds.length?kinds.map(k=>k[0].toUpperCase()+k.slice(1)).join("+"):"Job";
+function baseName(j){ const kinds=[...new Set(j.checklists.map(c=>PACKS[c.pack].kind))]; const kind=kinds.length?kinds.map(k=>k==="pm"?"PM":k[0].toUpperCase()+k.slice(1)).join("+"):"Job";
   return safe(`${j.wo.job||"NoJob"} ${j.wo.site||""} ${kind} ${today()}${j.sends.length?" ("+(j.sends.length+1)+")":""}`); }
 function openSend(){
   const j=cur; if (!j) return; const ws=woStats(j);
   const warn=[]; if (!ws.signed) warn.push("The Work Order is not fully signed.");
-  j.checklists.forEach(cl=>{ const s=clStats(j,cl); const name=PACKS[cl.pack].title+(cl.asset?" · "+cl.asset:""); if (s.done<s.items) warn.push(`${esc(name)}: ${s.items-s.done} line${s.items-s.done>1?"s":""} unchecked (explain in comments).`); if (s.reqDone<s.req && !noPh(j)){ const miss=reqList(cl).filter(r=>!reqPhotos(j,cl.id,r.id).length).map(r=>r.name); warn.push(`${esc(name)}: ${s.req-s.reqDone} required screen photo${s.req-s.reqDone>1?"s":""} missing (${esc(miss.slice(0,4).join("; "))}${miss.length>4?"; …":""}).`); }
+  j.checklists.forEach(cl=>{ const s=clStats(j,cl); const name=PACKS[cl.pack].title+(cl.asset?" · "+cl.asset:""); if (s.done<s.items) warn.push(`${esc(name)}: ${s.items-s.done} line${s.items-s.done>1?"s":""} unchecked (explain in comments).`); PACKS[cl.pack].sections.forEach(sc=>{ if (sc.gate && !gateOf(cl,sc)) warn.push(`${esc(name)}: section ${sc.num} test conditions not recorded.`); });
     if (s.certDone<s.certs) warn.push(`${esc(name)}: ${s.certs-s.certDone} section${s.certs-s.certDone>1?"s":""} not certified.`); });
   if (noPh(j) && !(j.noPhotos.reason||"").trim()) warn.push("Photos not permitted is on, but no reason is given (job screen).");
   openSheet("Send job", `
@@ -690,23 +714,26 @@ function buildCsv(j){
   push({...base(j.wo.assets),record:"WORK_ORDER",item:"Signed",value:(j.wo.sigTech?"S.P.I. rep "+j.wo.sigTech.date:"S.P.I. rep not signed")+"; "+(j.wo.sigCust?"customer "+j.wo.sigCust.date:"customer not signed")});
   if (j.wo.comments) push({...base(j.wo.assets),record:"WORK_ORDER",item:"Comments",notes:j.wo.comments});
   j.checklists.forEach(cl=>{ const p=PACKS[cl.pack], b=base(cl.asset,cl,p);
-    p.sections.forEach(s=>{ (s.items||[]).forEach(i=>{ const v=cl.items[i.line]||{}; push({...b,record:"ITEM",section:s.num,section_title:s.title,line:i.line,item:i.text,result:v.pass?"PASS":"OPEN",notes:v.note||""}); });
-      (s.readings||[]).forEach(g=>g.fields.forEach(f=>push({...b,record:"READING",section:s.num,section_title:s.title,item:f.label,group:g.group,value:cl.readings[rkey(g,f)]||"",unit:f.unit})));
-      if (s.cert) push({...b,record:"CERT",section:s.num,section_title:s.title,result:cl.cert[s.num]?"CERTIFIED":"NOT CERTIFIED"}); });
+    p.sections.forEach(s=>{ const sk=skipped(cl,s);
+      if (s.gate) push({...b,record:"CONDITIONS",section:s.num,section_title:s.title,item:s.gate.question,result:sk?"NOT PERFORMED":(gateOf(cl,s)?"PERFORMED":"NOT RECORDED"),value:(gateOpt(cl,s)||{}).label||""});
+      (s.items||[]).forEach(i=>{ const v=cl.items[i.line]||{}; push({...b,record:"ITEM",section:s.num,section_title:s.title,line:i.line,item:i.text,result:sk?"NOT PERFORMED":v.pass?"PASS":"OPEN",notes:v.note||""}); });
+      (s.readings||[]).forEach(g=>g.fields.forEach(f=>{ const v=cl.readings[rkey(g,f)]||""; push({...b,record:"READING",section:s.num,section_title:s.title,item:f.label,group:g.group,value:v,unit:f.unit||"",result:sk?"NOT PERFORMED":oos(f,v)?"OUT OF SPEC":"",notes:specTxt(f)?"spec "+specTxt(f)+" "+(f.unit||""):""}); }));
+      if (s.cert && !sk) push({...b,record:"CERT",section:s.num,section_title:s.title,result:cl.cert[s.num]?"CERTIFIED":"NOT CERTIFIED"}); });
     if (cl.comments) push({...b,record:"COMMENT",notes:cl.comments});
-    reqList(cl).forEach(r=>{ const ps=reqPhotos(j,cl.id,r.id); push({...b,record:"PHOTO_REQUIRED",line:r.id.replace(/-.*/,""),item:r.name,group:r.mode,result:ps.length?"TAKEN":(noPh(j)?"NOT PERMITTED":"MISSING"),value:ps.length,notes:ps.map(x=>x.caption).filter(Boolean).join(" | ")}); });
+    reqList(cl).forEach(r=>{ const ps=reqPhotos(j,cl.id,r.id); push({...b,record:"PHOTO_REQUIRED",line:r.id.replace(/-.*/,""),item:r.name,group:r.mode,result:ps.length?"TAKEN":(noPh(j)?"NOT PERMITTED":"NOT TAKEN"),value:ps.length,notes:ps.map(x=>x.caption).filter(Boolean).join(" | ")}); });
     j.photos.filter(x=>x.cl===cl.id&&!x.req).forEach(x=>{ const sc=p.sections.find(z=>z.num===x.sec); push({...b,record:"PHOTO",section:x.sec||"",section_title:sc?sc.title:"",notes:x.caption||"",value:x.kb+" kB"}); }); });
   j.photos.filter(x=>!x.cl).forEach(x=>push({...base(j.wo.assets),record:"PHOTO",item:"Job photo",notes:x.caption||"",value:x.kb+" kB"}));
   return rows.map(r=>r.map(q).join(",")).join("\r\n")+"\r\n";
 }
 
 // ---------- PDF (built on the device; Helvetica, JPEG photos) ----------
+const ALT={0x2265:">=",0x2264:"<=",0x03A9:"ohm",0x2126:"ohm",0x2192:"->"};
 const WIN={0x2014:0x97,0x2013:0x96,0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2026:0x85,0x2122:0x99,0x2713:0x76};
 const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
 function cw(ch,bold){ const c=ch.charCodeAt(0); const w=(c>=32&&c<=126)?HW[c-32]:(c===0xD8||c===0xF8?778:556); return bold?w*1.07:w; }
-function textW(s,size,bold){ let w=0; for (const ch of String(s)) w+=cw(ch,bold); return w*size/1000; }
+function textW(s,size,bold){ let w=0; for (const ch of String(s)){ const a=ALT[ch.charCodeAt(0)]; if (a){ for (const c2 of a) w+=cw(c2,bold); } else w+=cw(ch,bold); } return w*size/1000; }
 function wrapW(s,width,size,bold){ const out=[]; String(s||"").split(/\n/).forEach(par=>{ let line=""; par.split(/\s+/).forEach(w=>{ const t=line?line+" "+w:w; if (textW(t,size,bold)>width && line){ out.push(line); line=w; } else line=t; }); out.push(line); }); return out; }
-function pdfStr(s){ let o=""; for (const ch of String(s??"").normalize("NFC")){ let c=ch.charCodeAt(0); if (WIN[c]) c=WIN[c]; else if (c>255 || (c>=127&&c<160)) { const d=ch.normalize("NFKD").replace(/[^\x20-\x7E]/g,""); o+=d.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)"); continue; }
+function pdfStr(s){ let o=""; for (const ch of String(s??"").normalize("NFC")){ let c=ch.charCodeAt(0); if (ALT[c]){ o+=ALT[c]; continue; } if (WIN[c]) c=WIN[c]; else if (c>255 || (c>=127&&c<160)) { const d=ch.normalize("NFKD").replace(/[^\x20-\x7E]/g,""); o+=d.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)"); continue; }
   const x=String.fromCharCode(c); o+= x==="\\"?"\\\\": x==="("?"\\(": x===")"?"\\)": x; } return o; }
 const L1 = s => { const u=new Uint8Array(s.length); for (let i=0;i<s.length;i++) u[i]=s.charCodeAt(i)&255; return u; };
 async function jpegOf(id){ const b=await db.getBlob(id); return new Uint8Array(await b.arrayBuffer()); }
@@ -759,6 +786,9 @@ async function buildPdf(j){
       const colHead=()=>{ rect(M,y-14,CW,14,SOFT,LINE); T(M+4,y-10,7.5,"LINE",true,MUT); T(M+cLn+4,y-10,7.5,"DESCRIPTION",true,MUT); T(M+cLn+cDs+4,y-10,7.5,"NOTES / SETTING",true,MUT); T(M+CW-cPs+4,y-10,7.5,"PASS",true,MUT); y-=14; };
       need(60); band(false);
       if (s.warning){ need(18); rect(M,y-16,CW,16,"0.98 0.91 0.91",null); const ww=textW(s.warning,8.5,true); T(M+(CW-ww)/2,y-11,8.5,s.warning,true,RED); y-=16; }
+      if (s.note){ const nl=wrapW(s.note,CW-12,8.5); const h=nl.length*10.5+6; need(h); rect(M,y-h,CW,h,SOFT,LINE); nl.forEach((ln,i)=>T(M+6,y-11-i*10.5,8.5,ln,false,MUT)); y-=h; }
+      if (s.gate){ need(18); const sk=skipped(cl,s), lb=(gateOpt(cl,s)||{}).label||"NOT RECORDED"; rect(M,y-16,CW,16,sk?"0.99 0.95 0.86":"0.93 0.96 0.98",LINE); T(M+5,y-11,8.5,s.gate.question.toUpperCase()+":",true,MUT); T(M+10+textW(s.gate.question.toUpperCase()+":",8.5,true),y-11,8.5,lb,true,sk?"0.66 0.42 0":INK); y-=16;
+        if (sk){ y-=8; continue; } }
       if ((s.items||[]).length){
         colHead();
         for (const it of s.items){ const v=cl.items[it.line]||{}; const dl=wrapW(it.text,cDs-8,8.5), nl=wrapW(v.note||"",cNt-8,8.5); const h=Math.max(dl.length,nl.length)*10.5+6;
@@ -767,7 +797,7 @@ async function buildPdf(j){
       if ((s.readings||[]).length){ const gw=(CW-12)/2; let gx=0, rowTop=y, rowH=0;
         s.readings.forEach((g,gi)=>{ const h=14+g.fields.length*13+4; if (gi%2===0){ need(h+4); rowTop=y; rowH=0; } const x=M+(gi%2)*(gw+12);
           rect(x,rowTop-h,gw,h,null,LINE); rect(x,rowTop-14,gw,14,SOFT,null); T(x+5,rowTop-10,7.5,g.group,true,MUT);
-          g.fields.forEach((f,fi)=>{ const yy=rowTop-14-13*(fi+1)+3; T(x+6,yy,8.5,f.label); const val=cl.readings[rkey(g,f)]||""; TR(x+gw-44,yy,9,val,true); T(x+gw-38,yy,8,f.unit,false,MUT); });
+          g.fields.forEach((f,fi)=>{ const yy=rowTop-14-13*(fi+1)+3; const sp=specTxt(f); T(x+6,yy,8.5,f.label); if (sp) T(x+10+textW(f.label,8.5),yy,7,"("+sp+")",false,MUT); const val=cl.readings[rkey(g,f)]||""; const bad=oos(f,val); TR(x+gw-44,yy,9,bad?"! "+val:val,true,bad?RED:undefined); T(x+gw-38,yy,8,f.unit||"",false,MUT); });
           rowH=Math.max(rowH,h); if (gi%2===1||gi===s.readings.length-1){ y=rowTop-rowH-6; } }); }
       if (s.cert){ if (y-22<M+22){ newPage(); band(true); } rect(M,y-20,CW,20,"0.99 0.95 0.86",LINE); T(M+5,y-13.5,8,"CERT",true,"0.66 0.42 0"); T(M+36,y-13.5,8,p.certText); box(M+CW-cPs+10,y-16.5,13,!!cl.cert[s.num]); y-=20; }
       y-=8;
@@ -794,13 +824,11 @@ async function buildPdf(j){
       y-=rh; } };
   for (const cl of j.checklists){ const p=PACKS[cl.pack]; const req=reqList(cl);
     const extras=j.photos.filter(x=>x.cl===cl.id&&!x.req).sort((a,b)=>(a.sec||0)-(b.sec||0)||a.at-b.at);
-    if (!req.length && !extras.length) continue;
     const reqDone=req.filter(r=>reqPhotos(j,cl.id,r.id).length).length;
-    if (noPh(j) && !reqDone && !extras.length) continue;
+    if (!reqDone && !extras.length) continue;
     hdr={title:"PHOTOS · "+p.title.toUpperCase(), sub:`Asset ${cl.asset||"—"} · ${w.site||""} · Job ${w.job||"—"}`, right:"Printing optional"}; newPage();
-    if (req.length){ rect(M,y-18,CW,18,"0.44 0.07 0.08",null); T(M+6,y-12.5,10,noPh(j)?`REQUIRED SCREEN PHOTOS: NOT PERMITTED AT THIS SITE (${reqDone} TAKEN)`:`REQUIRED SCREEN PHOTOS  ${reqDone} OF ${req.length}`,true,"1 1 1"); y-=26;
+    if (reqDone){ rect(M,y-18,CW,18,"0.44 0.07 0.08",null); T(M+6,y-12.5,10,noPh(j)?`SCREEN PHOTOS: NOT PERMITTED AT THIS SITE (${reqDone} TAKEN)`:`SCREEN PHOTOS  ${reqDone} OF ${req.length} SUGGESTED`,true,"1 1 1"); y-=26;
       const cards=[]; req.forEach(r=>{ const ps=reqPhotos(j,cl.id,r.id); const code=r.id.replace(/-.*/,"");
-        if (!ps.length && !noPh(j)) cards.push({label:`${code}  ${r.name}`, sub:`${r.mode} · ${r.path}`, photo:null});
         ps.forEach((ph,i)=>cards.push({label:`${code}  ${r.name}${ps.length>1?` (${i+1})`:""}`, sub:`${r.mode} · ${stamp(ph.at)}`, note:ph.caption, photo:ph})); });
       await grid(cards); y-=6; }
     if (extras.length){ need(230); rect(M,y-18,CW,18,"0.44 0.07 0.08",null); T(M+6,y-12.5,10,`OTHER PHOTOS  ${extras.length}`,true,"1 1 1"); y-=26;

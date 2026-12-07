@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const [OUT, PH] = process.argv.slice(2);
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell' });
+  const b = await chromium.launch({ ...(process.env.PWCHROME?{executablePath:process.env.PWCHROME}:{}) });
   const pg = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })).newPage(); const errs = [];
   pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
