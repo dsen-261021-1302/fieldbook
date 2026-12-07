@@ -135,6 +135,7 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 .gate{display:grid;gap:6px;background:#eef4fb;border:1px solid #b9cde4;border-radius:8px;padding:10px}
 .gate select{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:16px;background:#fff}
 .gate .np{font-weight:700;color:#8a5a00}
+.reftab{display:grid;gap:6px;overflow-x:auto}.reftab table{border-collapse:collapse;font-size:12.5px;width:100%}.reftab th,.reftab td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}.reftab th{background:var(--steel);font:700 11px var(--f-mono)}
 .locsel{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:16px;background:#fff;width:100%}
 .it.na .tx{color:var(--muted)}
 .linkbtn{background:none;border:0;color:var(--info);font-weight:600;font-size:14px;cursor:pointer;padding:6px 0;text-align:left}
@@ -223,7 +224,7 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 <script>
 (() => {
 "use strict";
-const VERSION = "0.2.5";
+const VERSION = "0.2.6";
 const VDATE = "2026-12-07";
 const PACK_FILES = ["packs/g9k1m-sms.json", "packs/g9k1m-pm.json"];
 const PHOTO_MAX = 80*1024;
@@ -491,6 +492,7 @@ async function renderCL(){
       <div class="secbody">
         ${s.warning?`<div class="warnbox">${esc(s.warning)}</div>`:""}
         ${s.note?`<div class="secnote">${esc(s.note)}</div>`:""}
+        ${s.table?`<div class="reftab"><b>${esc(s.table.title)}</b><table><tr>${s.table.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${s.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>${s.table.foot?`<div class="small muted">${esc(s.table.foot)}</div>`:""}</div>`:""}
         ${s.gate?`<label class="gate"><b>${esc(s.gate.question)}</b>${gateFixed(cl,s)?`<span>${esc(gateOpt(cl,s).label)} <span class="small muted">(set by PM location)</span></span>`:`<select data-gate="${s.num}"><option value="">Choose…</option>${gateOpts(cl,s).map(o=>`<option value="${esc(o.id)}" ${gateOf(cl,s)===o.id?"selected":""}>${esc(o.label)}</option>`).join("")}</select>`}${skipped(cl,s)?`<span class="np">Lines ${lineRange(s)} are recorded as not performed. Nothing below is needed.</span>`:""}</label>`:""}
         ${skipped(cl,s)?"":`<div class="secphotos">${thumbs}
           <label class="camb up">📷 Extra photo<input type="file" accept="image/*" capture="environment" data-shoot="${s.num}"></label>
@@ -804,10 +806,18 @@ async function buildPdf(j){
     for (const s of p.sections){
       const band=cont=>{ rect(M,y-18,CW,18,"0.44 0.07 0.08",null); T(M+6,y-12.5,10,`${s.num}. ${s.title.toUpperCase()}${cont?"  (CONTINUED)":""}`,true,"1 1 1"); y-=18; };
       const colHead=()=>{ rect(M,y-14,CW,14,SOFT,LINE); T(M+4,y-10,7.5,"LINE",true,MUT); T(M+cLn+4,y-10,7.5,"DESCRIPTION",true,MUT); T(M+cLn+cDs+4,y-10,7.5,"NOTES / SETTING",true,MUT); T(M+CW-cPs+4,y-10,7.5,"PASS",true,MUT); y-=14; };
-      need(60); // sections flow; the CERT always travels with the section's last lines or readings
+      const tabH=s.table?(14+s.table.rows.reduce((n,r)=>n+Math.max(...r.map((c,i)=>wrapW(c,s.table.widths[i]*CW-8,8).length))*10+4,0)+(s.table.foot?wrapW(s.table.foot,CW-12,7.5).length*9.5+5:0)+4):0;
+      need(Math.max(60, s.table?18+noteH(s)+tabH:0)); // sections flow; a reference table never splits; the CERT always travels with the section's last lines or readings
       band(false);
       if (s.warning){ need(18); rect(M,y-16,CW,16,"0.98 0.91 0.91",null); const ww=textW(s.warning,8.5,true); T(M+(CW-ww)/2,y-11,8.5,s.warning,true,RED); y-=16; }
       if (s.note){ const h=noteH(s), nl=wrapW(s.note,CW-12,8.5); need(h); rect(M,y-h,CW,h,SOFT,LINE); nl.forEach((ln,i)=>T(M+6,y-11-i*10.5,8.5,ln,false,MUT)); y-=h; }
+      if (s.table){ const tb=s.table, cws=tb.widths.map(w=>w*CW), cx=cws.map((w,i)=>M+cws.slice(0,i).reduce((a,b)=>a+b,0));
+        const hdrRow=()=>{ rect(M,y-14,CW,14,SOFT,LINE); T(M+4,y-10,7.5,tb.title+"  ·  "+tb.cols.join(" / "),true,MUT); y-=14; };
+        need(14+13*3); hdrRow();
+        for (const r of tb.rows){ const ls=r.map((c,i)=>wrapW(c,cws[i]-8,8)); const h=Math.max(...ls.map(l=>l.length))*10+4;
+          if (y-h<M+22){ newPage(); band(true); hdrRow(); } rect(M,y-h,CW,h,null,LINE); ls.forEach((l,i)=>l.forEach((ln,k)=>T(cx[i]+4,y-10-k*10,8,ln,i===0))); y-=h; }
+        if (tb.foot){ const fl=wrapW(tb.foot,CW-12,7.5); const h=fl.length*9.5+5; need(h); rect(M,y-h,CW,h,SOFT,LINE); fl.forEach((ln,i)=>T(M+6,y-9.5-i*9.5,7.5,ln,false,MUT)); y-=h; }
+        y-=4; }
       const sk=skipped(cl,s);
       if (s.gate){ need(18); const lb=(gateOpt(cl,s)||{}).label||"NOT RECORDED"; rect(M,y-16,CW,16,sk?"0.99 0.95 0.86":"0.93 0.96 0.98",LINE); T(M+5,y-11,8.5,s.gate.question.toUpperCase()+":",true,MUT); T(M+10+textW(s.gate.question.toUpperCase()+":",8.5,true),y-11,8.5,lb+(gateFixed(cl,s)?" (set by "+p.location.question+")":""),true,sk?"0.66 0.42 0":INK); y-=16; }
       if (sk){ need(18); rect(M,y-18,CW,18,"0.99 0.95 0.86",LINE); T(M+5,y-12.5,9,`LINES ${lineRange(s)}: NOT PERFORMED`,true,"0.66 0.42 0"); y-=18+8; continue; }

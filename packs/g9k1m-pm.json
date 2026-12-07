@@ -5,7 +5,7 @@
  "title": "G9K1M PM Checklist",
  "subtitle": "Toshiba G9000 1000kVA trailer · T1 / T2",
  "kind": "pm",
- "packVersion": "1.1.0",
+ "packVersion": "1.2.0",
  "packDate": "2026-12-07",
  "source": "G9K1MT1T2_PM_Checklist_rev_2026-05-13.pdf (Toshiba 93141-003 §7.4 PM Record with Sure Power additions), restructured 2026-12-07 with Don Senavitis",
  "ppe": "PPE REQUIRED: SAFETY GLASSES, EH SAFETY BOOTS, PROPER GLOVES, AND FLAME-RESISTANT UNIFORM",
@@ -387,11 +387,11 @@
   {
    "num": 6,
    "title": "Remote Alarms and Sentinel",
-   "note": "Test each alarm to the Sentinel through the UPS maintenance-mode output port (TN21-25) or by actual operation.",
+   "note": "Test each alarm in the zone map to the Sentinel through the UPS maintenance-mode output port (TN21-TN25) or by actual operation. UPS outputs use Toshiba's default port settings; OUT8 Total Alarm is used, not Summary. HVAC lockouts are dry-contact inputs from the outdoor HVAC units and alarm outputs from the controller to the Sentinel.",
    "items": [
     {
      "line": 31,
-     "text": "Zone 1: HVAC Summary"
+     "text": "Zone 1: HVAC Controllers Summary"
     },
     {
      "line": 32,
@@ -399,7 +399,7 @@
     },
     {
      "line": 33,
-     "text": "Zone 3: Load on Bypass (UPS OUT 1, TB 3&4)"
+     "text": "Zone 3: Load on Bypass"
     },
     {
      "line": 34,
@@ -407,11 +407,11 @@
     },
     {
      "line": 35,
-     "text": "Zone 5: Battery Operation (UPS OUT 3, TB 7&8)"
+     "text": "Zone 5: Battery Operation"
     },
     {
      "line": 36,
-     "text": "Zone 6: Converter Operation (UPS OUT 4, TB 9&10)"
+     "text": "Zone 6: Converter Operation (NC)"
     },
     {
      "line": 37,
@@ -419,23 +419,23 @@
     },
     {
      "line": 38,
-     "text": "Zone 8: Overload (UPS OUT 6, TB 13&14)"
+     "text": "Zone 8: Overload"
     },
     {
      "line": 39,
-     "text": "Zone 9: Trailer Summary (wired to Output 1)"
+     "text": "Zone 9: Trailer Summary"
     },
     {
      "line": 40,
-     "text": "Zone 10: UPS Summary (UPS OUT 8 Total Alarm, TB 17&18)"
+     "text": "Zone 10: UPS Total Alarm"
     },
     {
      "line": 41,
-     "text": "Zone 11: Inside Temperature (analog sensor)"
+     "text": "Zone 11: Inside Temperature"
     },
     {
      "line": 42,
-     "text": "Zone 12: HVAC 4 Refrigerant Alarm (only when 4 HVAC units exist; note N/A otherwise)"
+     "text": "Zone 12: HVAC 4 Refrigerant Alarm (note N/A if there is no HVAC 4)"
     },
     {
      "line": 43,
@@ -520,7 +520,97 @@
      ]
     }
    ],
-   "cert": true
+   "cert": true,
+   "table": {
+    "title": "SENTINEL ZONE MAP",
+    "cols": [
+     "Zone",
+     "Alarm",
+     "Source",
+     "Contact"
+    ],
+    "widths": [
+     0.08,
+     0.3,
+     0.47,
+     0.15
+    ],
+    "rows": [
+     [
+      "1",
+      "HVAC Controllers Summary",
+      "Closed loop: High Temp 1 + Low Temp, front (1) and rear (2) controllers",
+      "NC-C loop"
+     ],
+     [
+      "2",
+      "HVAC 1 Refrigerant",
+      "Front controller (1), Lockout 1",
+      "NC-C"
+     ],
+     [
+      "3",
+      "Load on Bypass",
+      "UPS OUT1, TB 3-4",
+      "NO"
+     ],
+     [
+      "4",
+      "HVAC 2 Refrigerant",
+      "Front controller (1), Lockout 2",
+      "NC-C"
+     ],
+     [
+      "5",
+      "Battery Operation",
+      "UPS OUT3, TB 7-8",
+      "NO"
+     ],
+     [
+      "6",
+      "Converter Operation",
+      "UPS OUT4, TB 9-10",
+      "NC"
+     ],
+     [
+      "7",
+      "HVAC 3 Refrigerant",
+      "Rear controller (2), Lockout 1",
+      "NC-C"
+     ],
+     [
+      "8",
+      "Overload",
+      "UPS OUT6, TB 13-14",
+      "NO"
+     ],
+     [
+      "9",
+      "Trailer Summary",
+      "Sentinel Output 1 looped to Zone 9 (zones 1-8, 10-12)",
+      "Output 1"
+     ],
+     [
+      "10",
+      "UPS Total Alarm",
+      "UPS OUT8, TB 17-18",
+      "NO"
+     ],
+     [
+      "11",
+      "Inside Temperature",
+      "Sensaphone analog sensor",
+      "Analog"
+     ],
+     [
+      "12",
+      "HVAC 4 Refrigerant (if fitted)",
+      "Rear controller (2), Lockout 2",
+      "NC-C"
+     ]
+    ],
+    "foot": "Not wired to the Sentinel: TB 1-2 Summary Alarm, OUT2 Load on Inverter (TB 5-6), OUT5 Battery Low Voltage (TB 11-12), OUT7 Spare (TB 15-16). TB 19-20 is 52S Close, used for maintenance bypass operation."
+   }
   }
  ],
  "photos": {
@@ -608,5 +698,5 @@
    }
   ]
  },
- "changes": "1.1.0 (2026-12-07): PM location (Shop / Customer site) asked once; customer lines N/A at the shop; shop sets section 5 conditions automatically. 1.0.0 (2026-12-07): first issue."
+ "changes": "1.2.0 (2026-12-07): section 6 Sentinel zone map table (the single wiring reference) with short zone check lines from EXTERNAL_OUTPUT_PORTS_UPS_to_SENSAPHONE; Zone 10 renamed UPS Total Alarm. 1.1.0 (2026-12-07): PM location (Shop / Customer site) asked once; customer lines N/A at the shop; shop sets section 5 conditions automatically. 1.0.0 (2026-12-07): first issue."
 }

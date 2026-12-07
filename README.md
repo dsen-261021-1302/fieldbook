@@ -49,7 +49,7 @@ Checklist content lives in `packs/` as data, so a new checklist is a new file, n
 | Pack | Checklist | Version |
 |---|---|---|
 | `g9k1m-sms` | G9K1M SMS Startup Checklist, Toshiba G9000 1000 kVA SMS. 92 lines, 17 suggested screen photos (TMEIC L300 screen tree 3JAA0004) including CONTROL DATA 1/4-4/4 and test-mode SETUP1/SETUP2 | 1.3.0 (2026-12-07) |
-| `g9k1m-pm` | G9K1M PM Checklist, Toshiba G9000 1000 kVA trailer, T1 / T2. 6 sections, 47 lines; PM location (Shop / Customer site), firmware record, SOC, shop / maintenance-bypass tests with test conditions, Sentinel zone map. 11 suggested photos | 1.1.0 (2026-12-07) |
+| `g9k1m-pm` | G9K1M PM Checklist, Toshiba G9000 1000 kVA trailer, T1 / T2. 6 sections, 47 lines; PM location (Shop / Customer site), firmware record, SOC, shop / maintenance-bypass tests with test conditions, Sentinel zone map table (UPS TB / HVAC lockout / NO-NC per zone). 11 suggested photos | 1.2.0 (2026-12-07) |
 
 Planned: G9000 225 / 500 kVA SMS, Toshiba standalone, Vertiv / NPower PM, load test.
 
@@ -59,6 +59,7 @@ Enter job # **LTCOLUMBO** to create a synthetic demo job (fake screens, fake rea
 
 ## Change log
 
+- **0.2.6 · 2026-12-07**: Sections can carry a reference table (printed whole, never split). G9K1M PM 1.2.0: section 6 Sentinel zone map from Don's EXTERNAL_OUTPUT_PORTS_UPS_to_SENSAPHONE sheet; zone lines 31-42 shortened to the check; Zone 10 = UPS Total Alarm.
 - **0.2.5 · 2026-12-07**: PM location asked once (Shop / Customer site): customer lines print N/A at the shop, and the shop sets the section 5 test conditions. Line numbers never jump: a not-performed section prints one row, "Lines 20–30: not performed". A CERT always prints with its section's last lines or readings. Technician comments box doubled when it fits on the page. Send warns when a checklist's asset is not on the Work Order.
 - **0.2.4 · 2026-12-07**: New **G9K1M PM** pack 1.0.0. All photos optional (no MISSING warnings or placeholders). Section test conditions (shop / maintenance bypass / not performed). Readings can carry a spec (red when out of range, "!" in the PDF), and text or choice fields. Startup pack 1.3.0: software-version lines and screens moved to the PM; CONTROL DATA 1/4-4/4 screens added. PDF prints ≥, Ω and → correctly.
 - **0.2.3 · 2026-10-27**: G9K1M pack 1.2.0 adds the required screen **Software Version (UPS FPGA)** (16 required screens).
