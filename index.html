@@ -224,7 +224,7 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 <script>
 (() => {
 "use strict";
-const VERSION = "0.2.7";
+const VERSION = "0.2.8";
 const VDATE = "2026-12-07";
 const PACK_FILES = ["packs/g9k1m-sms.json", "packs/g9k1m-pm.json"];
 // Every earlier pack version stays available, so a job always opens on the exact checklist it was started on.
@@ -390,8 +390,65 @@ $("newJob").addEventListener("click", ()=>{
     <div class="fld"><label for="n-site">Site Name</label><input id="n-site" placeholder="Customer / site" autocomplete="off"></div>
     <div class="fld"><label for="n-assets">Asset(s)</label><input id="n-assets" placeholder="TRL052 BC471" autocapitalize="characters" autocomplete="off"></div>
     <button class="btn red wide" id="n-go" type="button">Start job</button>
+    <button class="btn ghost wide" id="n-paste" type="button">Paste a Rental Agreement instead</button>
     <p class="small muted" style="margin:0">Everything else goes on the Work Order inside the job. The job stays on this device until you finish it.</p>`);
 });
+/* ---- Rental Agreement import ----
+   Link from the ERP Technician Rental Lookup:  .../fieldbook/#ra~id=..~job=..~site=..~addr=..~asset=..~cust=..~c1=..~c2=..~c3=..~start=..
+   Everything rides after "#", so it never reaches the web server. Or paste the agreement page's text. */
+const RA_KEYS=["id","job","site","addr","asset","cust","c1","c2","c3","start"];
+function raFromHash(h){
+  let t=h.replace(/^#/,""); try{ t=decodeURIComponent(t.replace(/\+/g," ")); }catch(_){}
+  if (!/^ra~/i.test(t)) return null;
+  const re=new RegExp("~("+RA_KEYS.join("|")+")=","g"), o={}; let m, last=null, lastEnd=0;
+  while ((m=re.exec(t))){ if (last) o[last]=t.slice(lastEnd,m.index); last=m[1]; lastEnd=re.lastIndex; }
+  if (last) o[last]=t.slice(lastEnd);
+  for (const k in o) o[k]=o[k].replace(/\s+/g," ").trim();
+  return o;
+}
+const RA_LABELS=[["id","Agreement ID"],["cust","Customer"],["asset","Rented Asset"],["start","Rental Period"],["job","Job Number"],["site","Site Name"],["addr","Site Address"],["c1","Site Contact Name"],["c2","Site Contact Cell #"],["c3","Site Contact Email"],["_x","Notes"],["_x","Subcontractor"],["_x","Files"]];
+function raFromText(text){
+  const t=String(text||""), hits=[];
+  for (const [k,l] of RA_LABELS){ const re=new RegExp("(^|\\n|\\s)"+l.replace(/[#.]/g,"\\$&")+"\\s*:","i"); const m=re.exec(t); if (m) hits.push({k, at:m.index+m[1].length, end:m.index+m[0].length}); }
+  hits.sort((a,b)=>a.at-b.at); const o={};
+  hits.forEach((h,i)=>{ if (h.k!=="_x") o[h.k]=t.slice(h.end, i+1<hits.length?hits[i+1].at:t.length).replace(/\s+/g," ").trim(); });
+  return (o.job||o.site||o.asset) ? o : null;
+}
+const JOB_RE=/SP\d{2}-\d{3,5}/i;
+const PHONE_RE=/\(?\b(\d{3})\)?[\s.\-]*(\d{3})[\s.\-]*(\d{4})(?!\d)/;
+function raClean(r){
+  const raw={...r}, job=((r.job||"").match(JOB_RE)||(r.site||"").match(JOB_RE)||[""])[0].toUpperCase();
+  let site=(r.site||"").trim(); if (job && JOB_RE.test(site)) site=site.replace(JOB_RE,"").replace(/^[\s\-–—:]+|[\s\-–—:]+$/g,"").replace(/\s{2,}/g," ");
+  const contacts=[r.c1,r.c2,r.c3].map(x=>(x||"").trim()).filter(Boolean);
+  let phone=""; for (const c of contacts){ const m=c.match(PHONE_RE); if (m){ phone=`(${m[1]}) ${m[2]}-${m[3]}`; break; } }
+  return { raw, id:(r.id||"").replace(/\D/g,""), job, site, address:(r.addr||"").trim(), assets:(r.asset||"").toUpperCase().replace(/\s*,\s*/g," ").trim(), contact:contacts.join(" · "), phone, customer:(r.cust||"").trim() };
+}
+function raSheet(r){
+  const c=raClean(r); window.__ra=c;
+  const fld=(k,l,v,rawv)=>`<div class="fld"><label for="ra-${k}">${esc(l)}</label><input id="ra-${k}" value="${esc(v)}" autocomplete="off">${rawv!=null&&rawv.trim()&&rawv.trim()!==v?`<span class="small muted">ERP says: ${esc(rawv)}</span>`:""}</div>`;
+  const dup = c.id ? (window.__jobs||[]).find(j=>j.ra&&j.ra.id===c.id&&!j.cleared) : null;
+  openSheet("Start job from Rental Agreement", `
+    ${dup?`<div class="banner bad">Rental Agreement ${esc(c.id)} is already a job on this device (${esc(dup.wo.job||dup.wo.site)}). <button class="btn ghost" id="ra-open" type="button" data-id="${dup.id}">Open that job</button></div>`:""}
+    <p class="small muted" style="margin:0">From Rental Agreement ${esc(c.id||"(pasted)")}${c.customer?" · customer "+esc(c.customer):""}. Check each line, fix anything that is off, then start.</p>
+    ${fld("job","Job #",c.job,c.raw.job)}${fld("site","Site Name",c.site,c.raw.site)}${fld("address","Address",c.address,null)}${fld("assets","Asset(s)",c.assets,null)}
+    <div class="fld"><label for="ra-contact">Contact</label><textarea id="ra-contact" rows="3">${esc(c.contact)}</textarea></div>${fld("phone","Phone",c.phone,null)}
+    <div class="fld"><label for="ra-tech">Technician(s)</label><input id="ra-tech" value="${esc(tech())}" autocomplete="off"></div>
+    <button class="btn red wide" id="ra-go" type="button">Start job</button>`);
+}
+async function raStart(){
+  const g=id=>($(id).value||"").trim(), c=window.__ra||{};
+  const j=newJob(); Object.assign(j.wo,{job:g("ra-job").toUpperCase(), site:g("ra-site"), address:g("ra-address"), assets:g("ra-assets").toUpperCase(), contact:g("ra-contact"), phone:g("ra-phone"), techs:g("ra-tech")});
+  j.ra={id:c.id||"", customer:c.customer||"", imported:Date.now(), raw:c.raw||{}};
+  if (!j.wo.job && !j.wo.site){ toast("Enter a job # or a site"); return; }
+  ls.set("fb.tech", j.wo.techs); await db.saveJob(j); cur=j; closeSheet(); openJob(j.id); toast("Job started from Rental Agreement");
+}
+async function raCheckHash(){
+  const r=raFromHash(location.hash||""); if (!r) return;
+  history.replaceState(null,"",location.pathname+location.search); // clear the customer details from the address bar
+  try{ window.__jobs=await db.allJobs(); }catch(_){ window.__jobs=[]; }
+  raSheet(r);
+}
+window.addEventListener("hashchange", raCheckHash);
 async function startJob(){
   const g=id=>($(id).value||"").trim();
   const j=newJob(); j.wo.job=g("n-job").toUpperCase(); j.wo.techs=g("n-tech"); j.wo.site=g("n-site"); j.wo.assets=g("n-assets").toUpperCase();
@@ -669,6 +726,10 @@ $("sclose").addEventListener("click", closeSheet);
 $("sheet").addEventListener("click", async e=>{
   const t=e.target; if (t===$("sheet")) return closeSheet();
   if (t.id==="n-go") return startJob();
+  if (t.id==="n-paste"){ openSheet("Paste a Rental Agreement", `<p class="small muted" style="margin:0">Open the agreement in the ERP, select all of its text, copy, and paste it here.</p><div class="fld"><textarea id="ra-text" rows="8" placeholder="Agreement ID: … Job Number: … Site Name: …"></textarea></div><button class="btn red wide" id="ra-read" type="button">Read agreement</button>`); return; }
+  if (t.id==="ra-read"){ const r=raFromText($("ra-text").value); if (!r){ toast("No Job Number, Site Name or Rented Asset found"); return; } try{ window.__jobs=await db.allJobs(); }catch(_){ window.__jobs=[]; } return raSheet(r); }
+  if (t.id==="ra-go") return raStart();
+  if (t.id==="ra-open"){ closeSheet(); return openJob(t.dataset.id); }
   if (t.id==="a-go"){ const pk=(document.querySelector("input[name=pk]:checked")||{}).value; if (!pk) return; const cl=newChecklist(pk, ($("a-asset").value||"").trim().toUpperCase()); cur.checklists.push(cl); await db.saveJob(cur); closeSheet(); openCL(cl.id); return; }
   if (t.id==="c-full") return finishCrop(false);
   if (t.id==="c-crop") return finishCrop(true);
@@ -957,7 +1018,7 @@ window.FieldBook = { version:VERSION, packs:PACKS, packVersions:PACKV, save:()=>
   $("storeWarn").hidden=persistent;
   await loadPacks();
   try{ await purgeCleared(); }catch(_){}
-  installHint(); goHome();
+  installHint(); goHome(); raCheckHash();
   if ("serviceWorker" in navigator && window.isSecureContext && location.protocol!=="file:"){
     navigator.serviceWorker.register("sw.js").then(reg=>{
       reg.addEventListener("updatefound",()=>{ const w=reg.installing; w && w.addEventListener("statechange",()=>{ if (w.state==="installed" && navigator.serviceWorker.controller) toast("FieldBook updated. Close and reopen to use the new version.",6000); }); });
