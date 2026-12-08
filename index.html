@@ -224,7 +224,7 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 <script>
 (() => {
 "use strict";
-const VERSION = "0.2.8";
+const VERSION = "0.2.9";
 const VDATE = "2026-12-07";
 const PACK_FILES = ["packs/g9k1m-sms.json", "packs/g9k1m-pm.json"];
 // Every earlier pack version stays available, so a job always opens on the exact checklist it was started on.
@@ -398,7 +398,7 @@ $("newJob").addEventListener("click", ()=>{
    Everything rides after "#", so it never reaches the web server. Or paste the agreement page's text. */
 const RA_KEYS=["id","job","site","addr","asset","cust","c1","c2","c3","start"];
 function raFromHash(h){
-  let t=h.replace(/^#/,""); try{ t=decodeURIComponent(t.replace(/\+/g," ")); }catch(_){}
+  let t=h.replace(/^#/,"").replace(/(%[0-9A-Fa-f]{2})+/g, s=>{ try{ return decodeURIComponent(s); }catch(_){ return s; } }); // piece by piece: a stray "%" in the data can't spoil the rest
   if (!/^ra~/i.test(t)) return null;
   const re=new RegExp("~("+RA_KEYS.join("|")+")=","g"), o={}; let m, last=null, lastEnd=0;
   while ((m=re.exec(t))){ if (last) o[last]=t.slice(lastEnd,m.index); last=m[1]; lastEnd=re.lastIndex; }
@@ -412,6 +412,7 @@ function raFromText(text){
   for (const [k,l] of RA_LABELS){ const re=new RegExp("(^|\\n|\\s)"+l.replace(/[#.]/g,"\\$&")+"\\s*:","i"); const m=re.exec(t); if (m) hits.push({k, at:m.index+m[1].length, end:m.index+m[0].length}); }
   hits.sort((a,b)=>a.at-b.at); const o={};
   hits.forEach((h,i)=>{ if (h.k!=="_x") o[h.k]=t.slice(h.end, i+1<hits.length?hits[i+1].at:t.length).replace(/\s+/g," ").trim(); });
+  const title=t.match(/Rental Agreement\s+(\d+)/i); if (title) o.id=title[1]; // same number the ERP link carries (the page title), so duplicates are caught either way
   return (o.job||o.site||o.asset) ? o : null;
 }
 const JOB_RE=/SP\d{2}-\d{3,5}/i;

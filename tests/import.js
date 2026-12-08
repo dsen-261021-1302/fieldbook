@@ -40,11 +40,17 @@ const link = o => BASE + '#ra' + Object.entries(o).map(([k, v]) => '~' + k + '='
   await pg.goto(link({ id: '9104', job: 'SP26-', site: 'Example Bank', c1: 'Lee Sample: 555-010-0789' })); await pg.waitForSelector('#ra-go');
   ok(await val('ra-job') === '' && await val('ra-phone') === '(555) 010-0789', '9104: "SP26-" rejected, phone read from "Name: number"');
   await pg.click('#sclose');
+  // 5b) a stray % in the data does not spoil the decoding
+  await pg.goto(BASE + '#ra~id=9105~job=SP26-9105~site=Example%20Site%20at%2050%25%20load~c1=Kim%20Sample%20555-010-0999%20100%');
+  await pg.waitForSelector('#ra-go');
+  ok(await val('ra-site') === 'Example Site at 50% load' && await val('ra-phone') === '(555) 010-0999', 'stray % in the data: still decoded');
+  await pg.click('#sclose');
   // 6) paste: text copied from an agreement page
   await pg.goto(BASE); await pg.waitForSelector('#newJob'); await pg.click('#newJob'); await pg.click('#n-paste'); await pg.waitForSelector('#ra-text');
   await pg.fill('#ra-text', 'Rental Agreement 99999\nView\nEdit\nAgreement ID:\n9101\nRental Period:\nMonday, November 30, 2026\nSite Address:\n100 Example Parkway Testville, UT\nSite Contact Email:\nSent PO - Sam Sample - 555.010.0456\nCustomer:\nExample Rentals Co\nNotes:\nOUTBOUND - $1,234.00\nSite Contact Name:\nSHIP TO -- B12 200 Sample Rd Testville, UT 84000\nSubcontractor:\nPO# B12-TB-0000\nRented Asset:\nTRL900\nJob Number:\nSP26-9414\nSite Name:\nEXAMPLE DC Utah\nSite Contact Cell #:\nPat Example 555-010-0123d pat@example.com\nFiles:\nQuote');
   await pg.click('#ra-read'); await pg.waitForSelector('#ra-go');
   ok(await val('ra-job') === 'SP26-9414' && await val('ra-site') === 'EXAMPLE DC Utah' && await val('ra-assets') === 'TRL900' && (await val('ra-address')).startsWith('100 ') && await val('ra-phone') === '(555) 010-0123', 'paste: same result as the link');
+  ok((await pg.textContent('#sbody')).includes('From Rental Agreement 99999'), 'paste: agreement number taken from the page title, like the ERP link');
   ok(!(await val('ra-contact')).includes('1,234') && !(await val('ra-address')).includes('PO#'), 'paste: notes and PO text stay out');
   await pg.screenshot({ path: OUT + '/import_card.png' });
   console.log('ERRORS', JSON.stringify(errs));
