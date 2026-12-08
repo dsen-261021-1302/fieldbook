@@ -45,6 +45,16 @@ const link = o => BASE + '#ra' + Object.entries(o).map(([k, v]) => '~' + k + '='
   await pg.waitForSelector('#ra-go');
   ok(await val('ra-site') === 'Example Site at 50% load' && await val('ra-phone') === '(555) 010-0999', 'stray % in the data: still decoded');
   await pg.click('#sclose');
+  // 5c) closed rental (link carries ~end=): yellow warning with the dates; an open rental has none
+  await pg.goto(link({ id: '9106', job: 'SP25-9106', site: 'Example Old Site', start: '02/03/2025 to 03/17/2025', end: '20250317' }));
+  await pg.waitForSelector('#ra-go');
+  const endedTxt = await pg.$eval('#ra-ended', e => e.textContent).catch(() => '');
+  ok(endedTxt.includes('This rental ended 03/17/2025') && endedTxt.includes('02/03/2025 to 03/17/2025'), 'closed rental: warning with end date and rental period');
+  ok(await pg.$eval('#ra-ended b', e => getComputedStyle(e).fontWeight >= 600), 'closed rental: dates in bold');
+  await pg.click('#sclose');
+  await pg.goto(link({ id: '9107', job: 'SP26-9107', site: 'Example New Site', start: '12/01/2026' })); await pg.waitForSelector('#ra-go');
+  ok(!(await pg.$('#ra-ended')), 'open rental (no end): no warning');
+  await pg.click('#sclose');
   // 6) paste: text copied from an agreement page
   await pg.goto(BASE); await pg.waitForSelector('#newJob'); await pg.click('#newJob'); await pg.click('#n-paste'); await pg.waitForSelector('#ra-text');
   await pg.fill('#ra-text', 'Rental Agreement 99999\nView\nEdit\nAgreement ID:\n9101\nRental Period:\nMonday, November 30, 2026\nSite Address:\n100 Example Parkway Testville, UT\nSite Contact Email:\nSent PO - Sam Sample - 555.010.0456\nCustomer:\nExample Rentals Co\nNotes:\nOUTBOUND - $1,234.00\nSite Contact Name:\nSHIP TO -- B12 200 Sample Rd Testville, UT 84000\nSubcontractor:\nPO# B12-TB-0000\nRented Asset:\nTRL900\nJob Number:\nSP26-9414\nSite Name:\nEXAMPLE DC Utah\nSite Contact Cell #:\nPat Example 555-010-0123d pat@example.com\nFiles:\nQuote');

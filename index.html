@@ -224,7 +224,7 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 <script>
 (() => {
 "use strict";
-const VERSION = "0.2.9";
+const VERSION = "0.3.0";
 const VDATE = "2026-12-07";
 const PACK_FILES = ["packs/g9k1m-sms.json", "packs/g9k1m-pm.json"];
 // Every earlier pack version stays available, so a job always opens on the exact checklist it was started on.
@@ -394,9 +394,10 @@ $("newJob").addEventListener("click", ()=>{
     <p class="small muted" style="margin:0">Everything else goes on the Work Order inside the job. The job stays on this device until you finish it.</p>`);
 });
 /* ---- Rental Agreement import ----
-   Link from the ERP Technician Rental Lookup:  .../fieldbook/#ra~id=..~job=..~site=..~addr=..~asset=..~cust=..~c1=..~c2=..~c3=..~start=..
+   Link from the ERP Technician Rental Lookup:  .../fieldbook/#ra~id=..~job=..~site=..~addr=..~asset=..~cust=..~c1=..~c2=..~c3=..~start=..[~end=YYYYMMDD]
+   Closed rentals on the asset Rental History page add ~end= so FieldBook can warn that the rental is over.
    Everything rides after "#", so it never reaches the web server. Or paste the agreement page's text. */
-const RA_KEYS=["id","job","site","addr","asset","cust","c1","c2","c3","start"];
+const RA_KEYS=["id","job","site","addr","asset","cust","c1","c2","c3","start","end"];
 function raFromHash(h){
   let t=h.replace(/^#/,"").replace(/(%[0-9A-Fa-f]{2})+/g, s=>{ try{ return decodeURIComponent(s); }catch(_){ return s; } }); // piece by piece: a stray "%" in the data can't spoil the rest
   if (!/^ra~/i.test(t)) return null;
@@ -427,8 +428,11 @@ function raClean(r){
 function raSheet(r){
   const c=raClean(r); window.__ra=c;
   const fld=(k,l,v,rawv)=>`<div class="fld"><label for="ra-${k}">${esc(l)}</label><input id="ra-${k}" value="${esc(v)}" autocomplete="off">${rawv!=null&&rawv.trim()&&rawv.trim()!==v?`<span class="small muted">ERP says: ${esc(rawv)}</span>`:""}</div>`;
+  const endD=((r.end||"").match(/^\d{8}$/)||[""])[0], today=new Date(), ymd=String(today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate());
+  const ended = endD && endD < ymd ? `${endD.slice(4,6)}/${endD.slice(6,8)}/${endD.slice(0,4)}` : "";
   const dup = c.id ? (window.__jobs||[]).find(j=>j.ra&&j.ra.id===c.id&&!j.cleared) : null;
   openSheet("Start job from Rental Agreement", `
+    ${ended?`<div class="banner warn" id="ra-ended"><b>This rental ended ${esc(ended)}.</b> Rental period: <b>${esc(c.raw.start||"")}</b>. If the equipment is back on site, use the open rental instead.</div>`:""}
     ${dup?`<div class="banner bad">Rental Agreement ${esc(c.id)} is already a job on this device (${esc(dup.wo.job||dup.wo.site)}). <button class="btn ghost" id="ra-open" type="button" data-id="${dup.id}">Open that job</button></div>`:""}
     <p class="small muted" style="margin:0">From Rental Agreement ${esc(c.id||"(pasted)")}${c.customer?" · customer "+esc(c.customer):""}. Check each line, fix anything that is off, then start.</p>
     ${fld("job","Job #",c.job,c.raw.job)}${fld("site","Site Name",c.site,c.raw.site)}${fld("address","Address",c.address,null)}${fld("assets","Asset(s)",c.assets,null)}
