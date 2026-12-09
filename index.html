@@ -226,7 +226,7 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 <script>
 (() => {
 "use strict";
-const VERSION = "0.3.2";
+const VERSION = "0.3.3";
 const VDATE = "2026-12-09";
 const PACK_FILES = ["packs/g9k1m-sms.json", "packs/g9k1m-pm.json"];
 // Every earlier pack version stays available, so a job always opens on the exact checklist it was started on.
@@ -527,13 +527,13 @@ async function startShop(){
   ls.set("fb.tech", j.wo.techs); await db.saveJob(j); cur=j; closeSheet(); openJob(j.id); toast("Shop job started");
 }
 const HELP=`<ol class="help">
-  <li><b>Start the job.</b> Rental job: in the ERP open the trailer, tap <b>Rental History</b>, then the green <b>Start FieldBook job</b> button. Check the filled-in lines and tap Start job. Shop work with no job #: <b>+ New job → Shop job</b>.</li>
+  <li><b>Start the job.</b> Got a <b>Work Order link</b> from the office? Tap it, check it, tap Start job. Otherwise, rental job: in the ERP open the trailer, tap <b>Rental History</b>, then the green <b>Start FieldBook job</b> button. Shop work with no job #: <b>+ New job → Shop job</b>.</li>
   <li><b>Work Order.</b> Tap the Work Order tile. Fill in what's missing; you and the customer sign on the screen at the end.</li>
   <li><b>Add a checklist.</b> Tap <b>+ Add checklist</b>, pick Startup or PM and the asset (one checklist per asset). Work down the lines, tick each one, type the readings. Red means out of spec. A whole section you can't do: pick <i>Not performed</i> at its top.</li>
   <li><b>Photos (optional).</b> Each section has a 📷 button; crop to the screen and it saves small. Job photos go in the Photos tile.</li>
   <li><b>Send.</b> Tap <b>Send PDF + CSV</b>: one PDF + one CSV through your phone's Share (email them to the office). Send at the end of each day too; it saves your progress off the phone.</li>
   <li><b>No signal?</b> FieldBook works offline once installed (Add to Home Screen). Your work stays on this phone until you send it.</li>
-</ol><p class="small muted" style="margin:0">Questions: Don Senavitis.</p>`;
+</ol><p class="small muted" style="margin:0"><b>Office:</b> start the job from the ERP green button, fill in the Work Order (Type, Description, Ordered by, notes), then tap <b>Send Work Order to a tech (link)</b> on the job screen and text or email the link.</p><p class="small muted" style="margin:0">Questions: Don Senavitis.</p>`;
 function helpSheet(){ ls.set("fb.helpSeen","1"); $("helpHint").hidden=true; openSheet("How to use FieldBook", HELP); }
 $("helpOpen").addEventListener("click", helpSheet); $("helpOpen2").addEventListener("click", helpSheet);
 if (!ls.get("fb.helpSeen","")) $("helpHint").hidden=false;
