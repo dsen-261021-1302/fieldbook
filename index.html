@@ -226,7 +226,7 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 <script>
 (() => {
 "use strict";
-const VERSION = "0.3.1";
+const VERSION = "0.3.2";
 const VDATE = "2026-12-09";
 const PACK_FILES = ["packs/g9k1m-sms.json", "packs/g9k1m-pm.json"];
 // Every earlier pack version stays available, so a job always opens on the exact checklist it was started on.
@@ -450,13 +450,61 @@ async function raStart(){
   if (!j.wo.job && !j.wo.site){ toast("Enter a job # or a site"); return; }
   ls.set("fb.tech", j.wo.techs); await db.saveJob(j); cur=j; closeSheet(); openJob(j.id); toast("Job started from Rental Agreement");
 }
+/* ---- Work Order hand-off link: office fills the Work Order, texts/emails a link, the tech's phone opens it as a job.
+   Everything rides after "#" (never reaches a server), deflated + base64url. Signatures are never included. */
+const b64u = {enc:u8=>{ let s=""; u8.forEach(c=>s+=String.fromCharCode(c)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); },
+  dec:t=>{ t=t.replace(/-/g,"+").replace(/_/g,"/"); while (t.length%4) t+="="; return Uint8Array.from(atob(t),c=>c.charCodeAt(0)); }};
+async function pipe(u8, Stream){ return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new Stream("deflate-raw"))).arrayBuffer()); }
+async function woPack(j){
+  const wo={...j.wo}; delete wo.sigTech; delete wo.sigCust; wo.rows=(wo.rows||[]).filter(r=>r.qty||r.type||r.desc);
+  const body=new TextEncoder().encode(JSON.stringify({v:1, id:uid(), at:Date.now(), wo, ra:j.ra?{id:j.ra.id,customer:j.ra.customer}:null}));
+  if (typeof CompressionStream==="function") return "z"+b64u.enc(await pipe(body, CompressionStream));
+  return "p"+b64u.enc(body);
+}
+async function woUnpack(t){
+  const kind=t[0], u8=b64u.dec(t.slice(1));
+  const raw = kind==="z" ? await pipe(u8, DecompressionStream) : u8;
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+async function woLinkSheet(){
+  const url=location.origin+location.pathname+"#wo="+await woPack(cur);
+  openSheet("Send Work Order to a tech", `<p class="small muted" style="margin:0">Send this link by text or email. When the tech taps it, FieldBook opens on their phone with this Work Order filled in. Signatures, checklists and photos are not included. If you change the Work Order later, send a new link.</p>
+    <div class="fld"><textarea id="wl-url" rows="4" readonly>${esc(url)}</textarea></div>
+    <button class="btn red wide" id="wl-share" type="button">Share link (text, email…)</button>
+    <button class="btn ghost wide" id="wl-copy" type="button">Copy link</button>
+    <p class="small muted" style="margin:0">${url.length.toLocaleString()} characters.</p>`);
+  window.__wl=url;
+}
+async function woCheckHash(){
+  const m=(location.hash||"").match(/^#wo=([A-Za-z0-9_-]+)$/); if (!m) return false;
+  history.replaceState(null,"",location.pathname+location.search);
+  let d; try{ d=await woUnpack(m[1]); }catch(_){ toast("That Work Order link is damaged. Ask for a new one."); return true; }
+  const w=d.wo||{}, jobs=await db.allJobs().catch(()=>[]), dup=jobs.find(j=>!j.cleared && j.fromLink===d.id);
+  const line=(l,v)=>v?`<div><span class="muted">${esc(l)}:</span> ${esc(v)}</div>`:"";
+  window.__wl_in=d;
+  openSheet("Work Order from the office", `${dup?`<div class="banner bad">This link is already a job on this device. <button class="btn ghost" id="ra-open" type="button" data-id="${dup.id}">Open that job</button></div>`:""}
+    <div class="card" style="display:grid;gap:4px">${line("Job #",w.job)}${line("Site",w.site)}${line("Address",w.address)}${line("Asset(s)",w.assets)}${line("Contact",w.contact)}${line("Phone",w.phone)}${line("Ordered by",w.orderedBy)}${line("Date ordered",w.dateOrdered)}
+      ${(w.rows||[]).map(r=>`<div>• ${esc([r.qty,r.type,r.desc].filter(Boolean).join(" · "))}</div>`).join("")}${w.comments?`<div class="small muted" style="white-space:pre-wrap">${esc(w.comments)}</div>`:""}</div>
+    <div class="fld"><label for="wl-tech">Technician(s)</label><input id="wl-tech" value="${esc(tech()||w.techs||"")}" autocomplete="off"></div>
+    <button class="btn red wide" id="wl-go" type="button">Start job</button>`);
+  return true;
+}
+async function woStart(){
+  const d=window.__wl_in||{}, j=newJob(), keepDate=j.wo.dateStarted;
+  Object.assign(j.wo, d.wo||{}); j.wo.sigTech=null; j.wo.sigCust=null; j.wo.techs=($("wl-tech").value||"").trim(); if (!j.wo.dateStarted) j.wo.dateStarted=keepDate;
+  while ((j.wo.rows||[]).length<3) j.wo.rows.push({qty:"",type:"",desc:""});
+  if (d.ra) j.ra={...d.ra, imported:Date.now(), raw:{}};
+  j.fromLink=d.id; ls.set("fb.tech", j.wo.techs); await db.saveJob(j); cur=j; closeSheet(); openJob(j.id); toast("Job started from the office's Work Order");
+}
 async function raCheckHash(){
+  if (await woCheckHash()) return;
   const r=raFromHash(location.hash||""); if (!r) return;
   history.replaceState(null,"",location.pathname+location.search); // clear the customer details from the address bar
   try{ window.__jobs=await db.allJobs(); }catch(_){ window.__jobs=[]; }
   raSheet(r);
 }
 window.addEventListener("hashchange", raCheckHash);
+$("jinfo").addEventListener("click", e=>{ if (e.target.id==="jlink") woLinkSheet(); });
 async function startJob(){
   const g=id=>($(id).value||"").trim();
   const j=newJob(); j.wo.job=g("n-job").toUpperCase(); j.wo.techs=g("n-tech"); j.wo.site=g("n-site"); j.wo.assets=g("n-assets").toUpperCase();
@@ -501,7 +549,8 @@ function renderJob(){
   const j=cur, ws=woStats(j);
   $("jinfo").innerHTML = `<div class="row">${j.sends.length?`<span class="pill ok">Sent ${j.sends.length}×</span>`:`<span class="pill">Not sent</span>`}${j.sends.length&&changedSinceSend(j)?`<span class="pill warn">Changed since last send</span>`:""}</div>
     <div><b>${esc(j.wo.site||"No site")}</b> · Job ${esc(j.wo.job||"—")}</div>
-    <div class="small muted">Assets ${esc(j.wo.assets||"—")} · Tech ${esc(j.wo.techs||"—")}${j.wo.address?" · "+esc(j.wo.address):""}</div>`;
+    <div class="small muted">Assets ${esc(j.wo.assets||"—")} · Tech ${esc(j.wo.techs||"—")}${j.wo.address?" · "+esc(j.wo.address):""}</div>
+    <button class="btn ghost" id="jlink" type="button" style="margin-top:8px">Send Work Order to a tech (link)</button>`;
   const hrs = (Date.now() - (j.sends.length?j.sends[j.sends.length-1].at:j.created))/36e5;
   $("jremind").innerHTML = (changedSinceSend(j) && hrs>6) ? `<div class="banner warn"><b>Send your progress.</b> ${j.sends.length?"This job has changed since the last send":"This job has never been sent"}. Sending at the end of each day keeps a copy safe if this device loses its data.</div>` : "";
   const tiles=[];
@@ -764,6 +813,9 @@ $("sheet").addEventListener("click", async e=>{
   if (t.id==="n-paste"){ openSheet("Paste a Rental Agreement", `<p class="small muted" style="margin:0">Open the agreement in the ERP, select all of its text, copy, and paste it here.</p><div class="fld"><textarea id="ra-text" rows="8" placeholder="Agreement ID: … Job Number: … Site Name: …"></textarea></div><button class="btn red wide" id="ra-read" type="button">Read agreement</button>`); return; }
   if (t.id==="ra-read"){ const r=raFromText($("ra-text").value); if (!r){ toast("No Job Number, Site Name or Rented Asset found"); return; } try{ window.__jobs=await db.allJobs(); }catch(_){ window.__jobs=[]; } return raSheet(r); }
   if (t.id==="ra-go") return raStart();
+  if (t.id==="wl-go") return woStart();
+  if (t.id==="wl-copy"){ try{ await navigator.clipboard.writeText(window.__wl); toast("Link copied"); }catch(_){ $("wl-url").select(); toast("Select and copy the link"); } return; }
+  if (t.id==="wl-share"){ if (navigator.share){ try{ await navigator.share({title:"FieldBook Work Order "+(cur.wo.job||""), text:"FieldBook Work Order "+(cur.wo.job||"")+" "+(cur.wo.site||"")+". Tap to open:", url:window.__wl}); }catch(_){} } else { try{ await navigator.clipboard.writeText(window.__wl); toast("Link copied: paste it into an email or text"); }catch(_){ $("wl-url").select(); } } return; }
   if (t.id==="ra-open"){ closeSheet(); return openJob(t.dataset.id); }
   if (t.id==="a-go"){ const pk=(document.querySelector("input[name=pk]:checked")||{}).value; if (!pk) return; const cl=newChecklist(pk, ($("a-asset").value||"").trim().toUpperCase()); if (cur.shop && PACKS[pk].location) cl.location="shop"; cur.checklists.push(cl); await db.saveJob(cur); closeSheet(); openCL(cl.id); return; }
   if (t.id==="c-full") return finishCrop(false);

@@ -7,7 +7,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Title (SP26-7003 Secure Site Startup 2026-12-09) /Producer (Sure Power FieldBook v0.3.1) /Creator (FieldBook) >>
+<< /Title (SP26-7003 Secure Site Startup 2026-12-09) /Producer (Sure Power FieldBook v0.3.2) /Creator (FieldBook) >>
 endobj
 7 0 obj
 << /Length 7270 >>
@@ -143,7 +143,7 @@ BT 0.08 0.1 0.12 rg /F2 8.5 Tf 320.0 191.0 Td (DATE: ) Tj ET
 BT 0.08 0.1 0.12 rg /F2 9 Tf 36.0 172.0 Td (With my signature, I hereby acknowledge the satisfactory completion of the work described above.) Tj ET
 BT 0.35 0.38 0.43 rg /F1 8.5 Tf 36.0 150.0 Td (This record: Work Order page 1; checklists pages 2-6; no photos.) Tj ET
 BT 0.66 0.42 0 rg /F2 9 Tf 36.0 137.0 Td (Photos not permitted at this site: Customer policy: no phones on the data floor \(per J. Smith, site manager\).) Tj ET
-BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.1 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
+BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.2 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
 BT 0.35 0.38 0.43 rg /F2 7 Tf 537.7 18.0 Td (Page 1 of 6) Tj ET
 
 endstream
@@ -411,7 +411,7 @@ BT 0.08 0.1 0.12 rg /F1 8.5 Tf 70.0 68.0 Td (Ground Fault) Tj ET
 BT 0.11 0.37 0.66 rg /F1 8.5 Tf 396.0 68.0 Td () Tj ET
 1 1 1 rg 552.0 64.3 13.0 13.0 re f
 0.35 0.38 0.43 RG 0.6 w 552.0 64.3 13.0 13.0 re S
-BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.1 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
+BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.2 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
 BT 0.35 0.38 0.43 rg /F2 7 Tf 537.7 18.0 Td (Page 2 of 6) Tj ET
 
 endstream
@@ -654,7 +654,7 @@ BT 0.66 0.42 0 rg /F2 8 Tf 41.0 130.5 Td (CERT) Tj ET
 BT 0.08 0.1 0.12 rg /F1 8 Tf 72.0 130.5 Td (By checking this box, I certify all checks were completed. Unchecked items must be explained in the Notes section.) Tj ET
 1 1 1 rg 552.0 127.5 13.0 13.0 re f
 0.35 0.38 0.43 RG 0.6 w 552.0 127.5 13.0 13.0 re S
-BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.1 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
+BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.2 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
 BT 0.35 0.38 0.43 rg /F2 7 Tf 537.7 18.0 Td (Page 3 of 6) Tj ET
 
 endstream
@@ -923,7 +923,7 @@ BT 0.08 0.1 0.12 rg /F1 8.5 Tf 70.0 98.5 Td (COPR — Compressor stages) Tj ET
 BT 0.11 0.37 0.66 rg /F1 8.5 Tf 396.0 98.5 Td () Tj ET
 1 1 1 rg 552.0 94.8 13.0 13.0 re f
 0.35 0.38 0.43 RG 0.6 w 552.0 94.8 13.0 13.0 re S
-BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.1 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
+BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.2 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
 BT 0.35 0.38 0.43 rg /F2 7 Tf 537.7 18.0 Td (Page 4 of 6) Tj ET
 
 endstream
@@ -1166,7 +1166,7 @@ BT 0.66 0.42 0 rg /F2 8 Tf 41.0 102.5 Td (CERT) Tj ET
 BT 0.08 0.1 0.12 rg /F1 8 Tf 72.0 102.5 Td (By checking this box, I certify all checks were completed. Unchecked items must be explained in the Notes section.) Tj ET
 1 1 1 rg 552.0 99.5 13.0 13.0 re f
 0.35 0.38 0.43 RG 0.6 w 552.0 99.5 13.0 13.0 re S
-BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.1 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
+BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.2 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
 BT 0.35 0.38 0.43 rg /F2 7 Tf 537.7 18.0 Td (Page 5 of 6) Tj ET
 
 endstream
@@ -1245,7 +1245,7 @@ BT 0.08 0.1 0.12 rg /F2 8.5 Tf 42.0 453.0 Td (DATE: ) Tj ET
 0.75 0.79 0.83 RG 0.6 w 314.0 448.0 262.0 96.0 re S
 BT 0.08 0.1 0.12 rg /F2 8.5 Tf 320.0 530.0 Td (CUSTOMER SIGNATURE:) Tj ET
 BT 0.08 0.1 0.12 rg /F2 8.5 Tf 320.0 453.0 Td (DATE: ) Tj ET
-BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.1 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
+BT 0.35 0.38 0.43 rg /F1 7 Tf 36.0 18.0 Td (FieldBook v0.3.2 · pack g9k1m-sms 1.3.0 · Job SP26-7003 · SP26-7003 Secure Site Startup 2026-12-09) Tj ET
 BT 0.35 0.38 0.43 rg /F2 7 Tf 537.7 18.0 Td (Page 6 of 6) Tj ET
 
 endstream

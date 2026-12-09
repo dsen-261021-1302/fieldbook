@@ -1,0 +1,21 @@
+// Office -> tech Work Order link: pack on one device, open on another, no signatures, duplicate warning.
+const { chromium } = require('playwright'); const BASE='http://localhost:8765/';
+(async()=>{ const b=await chromium.launch(); const errs=[]; const ok=(c,m)=>console.log((c?'PASS ':'FAIL ')+m);
+  const office=await (await b.newContext({viewport:{width:1200,height:900}})).newPage(); office.on('pageerror',e=>errs.push(e.message));
+  await office.goto(BASE+'#ra~id=9201~job=SP26-9201~site=Example DC~addr=100 Example Pkwy, Testville PA~asset=TRL900 TRL901~cust=Example Co~c1=Pat Example 555-010-0123~start=12/09/2026');
+  await office.waitForSelector('#ra-go'); await office.fill('#ra-tech','John (office)'); await office.click('#ra-go'); await office.waitForSelector('#jlink');
+  await office.evaluate(async()=>{ const j=FieldBook.current(); Object.assign(j.wo,{orderedBy:'Example Buyer',dateOrdered:'12-08-2026',comments:'Bring 30 cam-locks.\nCall site 1 hr out.'}); j.wo.rows[0]={qty:'1',type:'2,000kVA System',desc:'start-up'}; j.wo.sigTech='data:image/png;base64,AAAA'; await FieldBook.save(); });
+  await office.click('#jlink'); await office.waitForSelector('#wl-url'); const url=await office.$eval('#wl-url',e=>e.value);
+  ok(url.includes('#wo=z') && !url.includes('Example'), 'link is compressed (no readable customer text): '+url.length+' chars');
+  ok(url.length<2000, 'link short enough for text/email (<2000 chars)');
+  const tech=await (await b.newContext({viewport:{width:390,height:844}})).newPage(); tech.on('pageerror',e=>errs.push(e.message));
+  await tech.goto(url); await tech.waitForSelector('#wl-go');
+  ok(!(await tech.evaluate(()=>location.hash)), 'tech: link data cleared from the address bar');
+  ok((await tech.textContent('#sbody')).includes('2,000kVA System · start-up'), 'tech: card shows the Type / Description row');
+  await tech.fill('#wl-tech','Aaron Tech'); await tech.click('#wl-go'); await tech.waitForSelector('#tiles .tile');
+  ok(await tech.evaluate(()=>{ const w=FieldBook.current().wo; return w.job==='SP26-9201'&&w.orderedBy==='Example Buyer'&&w.comments.startsWith('Bring 30')&&w.rows[0].type==='2,000kVA System'&&w.rows.length>=3&&w.techs==='Aaron Tech'&&!w.sigTech&&FieldBook.current().ra.id==='9201'; }), 'tech: full Work Order arrives, tech name set, no signature carried');
+  await tech.goto(url); await tech.waitForSelector('#wl-go');
+  ok((await tech.textContent('#sbody')).includes('already a job on this device'), 'same link twice: warns and offers the existing job');
+  await tech.click('#sclose'); await tech.goto(BASE+'#wo=zBROKEN'); await tech.waitForTimeout(500);
+  ok(await tech.evaluate(()=>document.getElementById('sheet').hidden && document.getElementById('toast').textContent.includes('damaged')), 'damaged link: no job card (toast instead)');
+  console.log('ERRORS',JSON.stringify(errs)); await b.close(); })();
