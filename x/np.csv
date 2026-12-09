@@ -1,151 +1,151 @@
 ﻿record,job,site,asset,checklist,pack_version,section,section_title,line,item,result,notes,group,value,unit,technician,date,app_version
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Job #,,,,SP26-7003,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Site Name,,,,Secure Site,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Address,,,,,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Contact,,,,,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Phone,,,,,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Asset(s),,,,TRL099,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Vehicle #,,,,,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Date Ordered,,,,,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Ordered By,,,,,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Date Started,,,,12/08/2026,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Date Completed,,,,,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Start Time,,,,,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Stop Time,,,,,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Technician(s),,,,,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Photos,,"Photos not permitted at this site: Customer policy: no phones on the data floor (per J. Smith, site manager)",,NOT PERMITTED,,,2026-12-08,0.3.0
-WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Signed,,,,S.P.I. rep not signed; customer not signed,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,1,Visually inspect UPS for shipping damage; check air filters and replace if needed,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,2,Verify UPS internal control and power wiring,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,3,Verify PCB boards and connectors,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,4,Verify AC and DC capacitors,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,5,"Inspect batteries: straps, leaks, bulging, cracks, corrosion",OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,6,Verify no DC voltage to ground on each battery string; check all battery string fuses for continuity,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,7,Verify nominal DC voltage at each Anderson connector (typically 515 VDC),OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,8,Connect Anderson connectors for each string (typically six unless de-rated); verify each battery string DC voltage at the battery fuses,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,9,"Apply house power, UPS and bypass; verify clockwise phase rotation",OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,10,"Change circuit-breaker settings to minimum on RIB, BIB, MBB and MIB",OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,11,Close RIB and BIB; keep MBB and MIB open,OPEN,,,,,,2026-12-08,0.3.0
-CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,,,NOT CERTIFIED,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,12,Battery AH (actual installed battery capacity),OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,13,Battery Charge Rate 1 / Rate 2,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,14,Battery Float Voltage,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,15,BAT Final Volts 1 / 2 — Utility Power,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,16,"BAT Final Volts 1 / 2 — Generator, no utility, under 10% load",OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,17,BAT Final Warning Voltage 1 / 2,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,18,CNV start delay,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,19,Inhibit Transfer (BYP VOL OUT RNG),OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,20,System Select,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,21,SYNC Range,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,22,Slew Rate,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,23,Output Voltage Adjust,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,24,Float Volt Adjust,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,25,IR Compensation,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,26,Power Demand 1,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,27,Power Demand 2,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,28,Bypass Abnormal Alarm,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,29,Ground Fault,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,30,Detection Timer Minor / Major,OPEN,,,,,,2026-12-08,0.3.0
-CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,,,NOT CERTIFIED,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,31,Input Frequency and Output Frequency,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,32,Battery Equalizing Charge System,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,33,Equalizing Charge Voltage,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,34,Equalizing Charge Time,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,35,Parameter 046 — enable battery self-check,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,36,Parameter 047 — self-check standby time,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,37,Parameter 048 — self-check cycle period,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,38,Parameter 239 — enable input amps on display,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,39,Parameter 285 — record additional trace data,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,40,Verify pre-charge via test mode on all three sections,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,41,Verify test pulses with pre-charge voltages on all three sections,OPEN,,,,,,2026-12-08,0.3.0
-CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,,,NOT CERTIFIED,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",42,Verify KVA is set to the ordered KVA & circuit-breaker trip settings match KVA,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",43,Start converter/inverter on all three sections & Verify voltages and currents; perform test transfers,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",44,"With UPS on inverter, test REPO and verify shutdown then Reset static bypass (EMB), then restart UPS",OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",45,Simulate and reset a Major Fault,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",46,Simulate and reset an OL fault,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",47,Simulate an input failure for one minute & Verify battery recharge,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",48,"Collect trace data: battery operation, return, OL, bypass supply, inverter supply",OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",49,Review UPS event history and battery logs,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",50,Review cellular alarm history and verify alarm notification,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",51,"Update date, time and time zone",OPEN,,,,,,2026-12-08,0.3.0
-CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",,,NOT CERTIFIED,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,52,Seasonal/applicability conditions reviewed,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,53,"Perform checks on each HVAC unit, one at a time",OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,54,Visually inspect HVAC unit and replace air filters as needed,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,55,"Inspect HVAC controller, PCBs and terminal connections",OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,56,Force and verify cooling mode & Verify outdoor fan starts with compressor,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,57,Verify hot air exits front of outdoor unit while fan runs,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,58,Verify no HVAC controller alarms in cooling mode,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,59,Verify exterior HVAC lines do not ice in cooling mode,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,60,Return HVAC to automatic operation,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,61,Force and verify heating mode & Verify heating indication and no controller alarms,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,62,Verify indoor vents blow hot air,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,63,Return controller setpoints to normal operation,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,64,HVAC startup checks complete,OPEN,,,,,,2026-12-08,0.3.0
-CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,,,NOT CERTIFIED,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,65,SP — Cooling setpoint / DB — Cooling/heating deadband,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,66,"Blower Settings (Both, Lead, None) CFAN FRONT / CFAN REAR",OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,67,DEG — Temperature units,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,68,ALT — Alternating lead/lag / LLCO Lead/Lag Change over,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,69,HP — Heat-pump logic,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,70,CBD5 — Both blowers if delta T >5F,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,71,OFDE — Lead/lag off-delay,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,72,CRUN — Minimum compressor runtime,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,73,LOAL — Low-temperature alarm,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,74,HAL1 — High-temperature alarm 1,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,75,LOCD — Controller lock,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,76,ISD2 — Stage 1 to 2,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,77,ISD3 — Stage 2 to 3,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,78,CSON — Cooling on differential,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,79,CSOFF — Cooling off differential,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,80,HS00 — Heating differential,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,81,COPR — Compressor stages,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,82,OBSD — On-board sensor deviation,OPEN,,,,,,2026-12-08,0.3.0
-CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,,,NOT CERTIFIED,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,83,Coordinate critical-load transfer with customer,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,84,Place load on external maintenance bypass; verify Kirk-key operation,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,85,Place load on internal static bypass,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,86,Place load on inverter,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,87,Record all critical load and UPS data through UPS display,OPEN,,,,,,2026-12-08,0.3.0
-CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,,,NOT CERTIFIED,,,,,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØA,,,UPS INPUT,,VAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØB,,,UPS INPUT,,VAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØC,,,UPS INPUT,,VAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Input Current,,,UPS INPUT,,AAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØA,,,BYPASS INPUT,,VAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØB,,,BYPASS INPUT,,VAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØC,,,BYPASS INPUT,,VAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØA,,,UPS OUTPUT,,VAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØB,,,UPS OUTPUT,,VAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØC,,,UPS OUTPUT,,VAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Current ØA,,,UPS OUTPUT,,AAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Current ØB,,,UPS OUTPUT,,AAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Current ØC,,,UPS OUTPUT,,AAC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,DC Voltage,,,DC FLOAT / LOAD,,VDC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,DC Current,,,DC FLOAT / LOAD,,ADC,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Load,,,DC FLOAT / LOAD,,kVA,,2026-12-08,0.3.0
-READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Load,,,DC FLOAT / LOAD,,kW,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,88,Record RemotEye firmware (1.18 or higher),OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,89,Record Sentinel Pro firmware (1.8.22 or higher),OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,90,Verify Sentinel Pro is online and notifications are programmed,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,91,Verify UPS online with no alarms,OPEN,,,,,,2026-12-08,0.3.0
-ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,92,Record all critical load and UPS data through Sensaphone web page and save screenshot,OPEN,,,,,,2026-12-08,0.3.0
-CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,,,NOT CERTIFIED,,,,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0100,Main,NOT PERMITTED,,Normal mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0200,Measurement [Input],NOT PERMITTED,,Normal mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0200,Measurement [Output],NOT PERMITTED,,Normal mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0810,Specification (rated kVA),NOT PERMITTED,,Maintenance mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0480,Module Measurement,NOT PERMITTED,,Maintenance mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0621,Control Data (1/4),NOT PERMITTED,,Maintenance mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0622,Control Data (2/4),NOT PERMITTED,,Maintenance mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0623,Control Data (3/4),NOT PERMITTED,,Maintenance mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0624,Control Data (4/4),NOT PERMITTED,,Maintenance mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0914,"Setup 1 (1/6): Battery AH, float, charge rate",NOT PERMITTED,,Test mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0915,Setup 1 (2/6): Battery final / warning volts,NOT PERMITTED,,Test mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0916,"Setup 1 (3/6): CNV delay, inhibit transfer, system select",NOT PERMITTED,,Test mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0917,"Setup 1 (4/6): Sync range, out volt, slew, float adj",NOT PERMITTED,,Test mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0940,"Setup 1 (5/6): IR comp, power demand, bypass alarm",NOT PERMITTED,,Test mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0941,Setup 1 (6/6): Ground fault,NOT PERMITTED,,Test mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0920,"Setup 2 (1/2): Equipment #, module #, battery, frequency",NOT PERMITTED,,Test mode,0,,,2026-12-08,0.3.0
-PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0921,Setup 2 (2/2): Equalizing charge,NOT PERMITTED,,Test mode,0,,,2026-12-08,0.3.0
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Job #,,,,SP26-7003,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Site Name,,,,Secure Site,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Address,,,,,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Contact,,,,,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Phone,,,,,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Asset(s),,,,TRL099,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Vehicle #,,,,,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Date Ordered,,,,,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Ordered By,,,,,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Date Started,,,,12/09/2026,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Date Completed,,,,,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Start Time,,,,,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Stop Time,,,,,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Technician(s),,,,,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Photos,,"Photos not permitted at this site: Customer policy: no phones on the data floor (per J. Smith, site manager)",,NOT PERMITTED,,,2026-12-09,0.3.1
+WORK_ORDER,SP26-7003,Secure Site,TRL099,,,,,,Signed,,,,S.P.I. rep not signed; customer not signed,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,1,Visually inspect UPS for shipping damage; check air filters and replace if needed,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,2,Verify UPS internal control and power wiring,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,3,Verify PCB boards and connectors,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,4,Verify AC and DC capacitors,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,5,"Inspect batteries: straps, leaks, bulging, cracks, corrosion",OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,6,Verify no DC voltage to ground on each battery string; check all battery string fuses for continuity,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,7,Verify nominal DC voltage at each Anderson connector (typically 515 VDC),OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,8,Connect Anderson connectors for each string (typically six unless de-rated); verify each battery string DC voltage at the battery fuses,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,9,"Apply house power, UPS and bypass; verify clockwise phase rotation",OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,10,"Change circuit-breaker settings to minimum on RIB, BIB, MBB and MIB",OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,11,Close RIB and BIB; keep MBB and MIB open,OPEN,,,,,,2026-12-09,0.3.1
+CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,1,Control Power Checks,,,NOT CERTIFIED,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,12,Battery AH (actual installed battery capacity),OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,13,Battery Charge Rate 1 / Rate 2,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,14,Battery Float Voltage,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,15,BAT Final Volts 1 / 2 — Utility Power,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,16,"BAT Final Volts 1 / 2 — Generator, no utility, under 10% load",OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,17,BAT Final Warning Voltage 1 / 2,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,18,CNV start delay,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,19,Inhibit Transfer (BYP VOL OUT RNG),OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,20,System Select,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,21,SYNC Range,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,22,Slew Rate,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,23,Output Voltage Adjust,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,24,Float Volt Adjust,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,25,IR Compensation,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,26,Power Demand 1,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,27,Power Demand 2,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,28,Bypass Abnormal Alarm,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,29,Ground Fault,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,30,Detection Timer Minor / Major,OPEN,,,,,,2026-12-09,0.3.1
+CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,2,Test Mode — Control Data Settings,,,NOT CERTIFIED,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,31,Input Frequency and Output Frequency,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,32,Battery Equalizing Charge System,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,33,Equalizing Charge Voltage,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,34,Equalizing Charge Time,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,35,Parameter 046 — enable battery self-check,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,36,Parameter 047 — self-check standby time,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,37,Parameter 048 — self-check cycle period,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,38,Parameter 239 — enable input amps on display,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,39,Parameter 285 — record additional trace data,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,40,Verify pre-charge via test mode on all three sections,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,41,Verify test pulses with pre-charge voltages on all three sections,OPEN,,,,,,2026-12-09,0.3.1
+CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,3,UPS Checks — Setup 2 / Super Setup,,,NOT CERTIFIED,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",42,Verify KVA is set to the ordered KVA & circuit-breaker trip settings match KVA,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",43,Start converter/inverter on all three sections & Verify voltages and currents; perform test transfers,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",44,"With UPS on inverter, test REPO and verify shutdown then Reset static bypass (EMB), then restart UPS",OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",45,Simulate and reset a Major Fault,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",46,Simulate and reset an OL fault,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",47,Simulate an input failure for one minute & Verify battery recharge,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",48,"Collect trace data: battery operation, return, OL, bypass supply, inverter supply",OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",49,Review UPS event history and battery logs,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",50,Review cellular alarm history and verify alarm notification,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",51,"Update date, time and time zone",OPEN,,,,,,2026-12-09,0.3.1
+CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,4,"Maintenance Mode, Software and Functional Tests",,,NOT CERTIFIED,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,52,Seasonal/applicability conditions reviewed,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,53,"Perform checks on each HVAC unit, one at a time",OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,54,Visually inspect HVAC unit and replace air filters as needed,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,55,"Inspect HVAC controller, PCBs and terminal connections",OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,56,Force and verify cooling mode & Verify outdoor fan starts with compressor,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,57,Verify hot air exits front of outdoor unit while fan runs,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,58,Verify no HVAC controller alarms in cooling mode,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,59,Verify exterior HVAC lines do not ice in cooling mode,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,60,Return HVAC to automatic operation,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,61,Force and verify heating mode & Verify heating indication and no controller alarms,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,62,Verify indoor vents blow hot air,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,63,Return controller setpoints to normal operation,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,64,HVAC startup checks complete,OPEN,,,,,,2026-12-09,0.3.1
+CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,5,HVAC Startup Checks,,,NOT CERTIFIED,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,65,SP — Cooling setpoint / DB — Cooling/heating deadband,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,66,"Blower Settings (Both, Lead, None) CFAN FRONT / CFAN REAR",OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,67,DEG — Temperature units,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,68,ALT — Alternating lead/lag / LLCO Lead/Lag Change over,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,69,HP — Heat-pump logic,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,70,CBD5 — Both blowers if delta T >5F,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,71,OFDE — Lead/lag off-delay,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,72,CRUN — Minimum compressor runtime,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,73,LOAL — Low-temperature alarm,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,74,HAL1 — High-temperature alarm 1,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,75,LOCD — Controller lock,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,76,ISD2 — Stage 1 to 2,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,77,ISD3 — Stage 2 to 3,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,78,CSON — Cooling on differential,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,79,CSOFF — Cooling off differential,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,80,HS00 — Heating differential,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,81,COPR — Compressor stages,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,82,OBSD — On-board sensor deviation,OPEN,,,,,,2026-12-09,0.3.1
+CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,6,HVAC Setpoints,,,NOT CERTIFIED,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,83,Coordinate critical-load transfer with customer,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,84,Place load on external maintenance bypass; verify Kirk-key operation,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,85,Place load on internal static bypass,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,86,Place load on inverter,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,87,Record all critical load and UPS data through UPS display,OPEN,,,,,,2026-12-09,0.3.1
+CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,7,Critical Load Transfer,,,NOT CERTIFIED,,,,,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØA,,,UPS INPUT,,VAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØB,,,UPS INPUT,,VAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØC,,,UPS INPUT,,VAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Input Current,,,UPS INPUT,,AAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØA,,,BYPASS INPUT,,VAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØB,,,BYPASS INPUT,,VAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØC,,,BYPASS INPUT,,VAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØA,,,UPS OUTPUT,,VAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØB,,,UPS OUTPUT,,VAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Voltage ØC,,,UPS OUTPUT,,VAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Current ØA,,,UPS OUTPUT,,AAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Current ØB,,,UPS OUTPUT,,AAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Current ØC,,,UPS OUTPUT,,AAC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,DC Voltage,,,DC FLOAT / LOAD,,VDC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,DC Current,,,DC FLOAT / LOAD,,ADC,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Load,,,DC FLOAT / LOAD,,kVA,,2026-12-09,0.3.1
+READING,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,8,UPS Display Analog Data,,Load,,,DC FLOAT / LOAD,,kW,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,88,Record RemotEye firmware (1.18 or higher),OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,89,Record Sentinel Pro firmware (1.8.22 or higher),OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,90,Verify Sentinel Pro is online and notifications are programmed,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,91,Verify UPS online with no alarms,OPEN,,,,,,2026-12-09,0.3.1
+ITEM,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,92,Record all critical load and UPS data through Sensaphone web page and save screenshot,OPEN,,,,,,2026-12-09,0.3.1
+CERT,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,9,Modbus Setup and Verification,,,NOT CERTIFIED,,,,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0100,Main,NOT PERMITTED,,Normal mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0200,Measurement [Input],NOT PERMITTED,,Normal mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0200,Measurement [Output],NOT PERMITTED,,Normal mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0810,Specification (rated kVA),NOT PERMITTED,,Maintenance mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0480,Module Measurement,NOT PERMITTED,,Maintenance mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0621,Control Data (1/4),NOT PERMITTED,,Maintenance mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0622,Control Data (2/4),NOT PERMITTED,,Maintenance mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0623,Control Data (3/4),NOT PERMITTED,,Maintenance mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0624,Control Data (4/4),NOT PERMITTED,,Maintenance mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0914,"Setup 1 (1/6): Battery AH, float, charge rate",NOT PERMITTED,,Test mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0915,Setup 1 (2/6): Battery final / warning volts,NOT PERMITTED,,Test mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0916,"Setup 1 (3/6): CNV delay, inhibit transfer, system select",NOT PERMITTED,,Test mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0917,"Setup 1 (4/6): Sync range, out volt, slew, float adj",NOT PERMITTED,,Test mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0940,"Setup 1 (5/6): IR comp, power demand, bypass alarm",NOT PERMITTED,,Test mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0941,Setup 1 (6/6): Ground fault,NOT PERMITTED,,Test mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0920,"Setup 2 (1/2): Equipment #, module #, battery, frequency",NOT PERMITTED,,Test mode,0,,,2026-12-09,0.3.1
+PHOTO_REQUIRED,SP26-7003,Secure Site,TRL099,g9k1m-sms,1.3.0,,,B0921,Setup 2 (2/2): Equalizing charge,NOT PERMITTED,,Test mode,0,,,2026-12-09,0.3.1

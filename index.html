@@ -75,7 +75,7 @@ main .wrap{padding-block:14px;display:grid;gap:12px}
 .grid3{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:6px}
 @media (max-width:520px){.grid2{grid-template-columns:1fr}}
 .banner{border-radius:10px;padding:10px 12px;font-size:14px;background:var(--info-bg)}
-.banner.warn{background:var(--amber-bg)} .banner.bad{background:var(--bad-bg)} .banner.ok{background:var(--ok-bg)}
+.help{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.4} .banner.warn{background:var(--amber-bg)} .banner.bad{background:var(--bad-bg)} .banner.ok{background:var(--ok-bg)}
 .ppe{background:var(--red-bg);border:1.5px solid var(--red);color:var(--red);font:700 13px var(--f-body);border-radius:8px;padding:8px 10px;text-align:center}
 /* checklist */
 .progress{position:sticky;top:calc(63px + env(safe-area-inset-top,0px));z-index:5;background:var(--bg);padding-block:6px;display:grid;gap:4px}
@@ -186,7 +186,9 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
   <section id="v-home" style="display:grid;gap:12px">
     <div id="installHint" class="banner" hidden></div>
     <div id="storeWarn" class="banner bad" hidden><b>This browser may not keep your work.</b> Send each job before closing the app.</div>
+    <div id="helpHint" class="banner" hidden><b>New to FieldBook?</b> Read the 1-minute guide first. <button class="btn ghost" id="helpOpen2" type="button">How to use FieldBook</button></div>
     <button class="btn red wide" id="newJob" type="button" style="min-height:56px;font-size:18px">+ New job</button>
+    <button class="btn ghost wide" id="helpOpen" type="button">? How to use FieldBook</button>
     <div id="jobs" style="display:grid;gap:10px"></div>
     <div class="card" id="cleared" hidden></div>
     <div class="ver" id="ver"></div>
@@ -224,8 +226,8 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 <script>
 (() => {
 "use strict";
-const VERSION = "0.3.0";
-const VDATE = "2026-12-07";
+const VERSION = "0.3.1";
+const VDATE = "2026-12-09";
 const PACK_FILES = ["packs/g9k1m-sms.json", "packs/g9k1m-pm.json"];
 // Every earlier pack version stays available, so a job always opens on the exact checklist it was started on.
 const ARCHIVE_FILES = ["packs/archive/g9k1m-pm@1.0.0.json", "packs/archive/g9k1m-pm@1.1.0.json", "packs/archive/g9k1m-sms@1.0.0.json", "packs/archive/g9k1m-sms@1.1.0.json", "packs/archive/g9k1m-sms@1.2.0.json"];
@@ -391,7 +393,8 @@ $("newJob").addEventListener("click", ()=>{
     <div class="fld"><label for="n-assets">Asset(s)</label><input id="n-assets" placeholder="TRL052 BC471" autocapitalize="characters" autocomplete="off"></div>
     <button class="btn red wide" id="n-go" type="button">Start job</button>
     <button class="btn ghost wide" id="n-paste" type="button">Paste a Rental Agreement instead</button>
-    <p class="small muted" style="margin:0">Everything else goes on the Work Order inside the job. The job stays on this device until you finish it.</p>`);
+    <button class="btn ghost wide" id="n-shop" type="button">Shop job (no job #)</button>
+    <p class="small muted" style="margin:0">Rental jobs: start from the trailer's Rental History tab in the ERP (green button) and this is filled in for you. Everything else goes on the Work Order inside the job. The job stays on this device until you finish it.</p>`);
 });
 /* ---- Rental Agreement import ----
    Link from the ERP Technician Rental Lookup:  .../fieldbook/#ra~id=..~job=..~site=..~addr=..~asset=..~cust=..~c1=..~c2=..~c3=..~start=..[~end=YYYYMMDD]
@@ -461,6 +464,31 @@ async function startJob(){
   if (!j.wo.job && !j.wo.site){ toast("Enter a job # or a site"); return; }
   ls.set("fb.tech", j.wo.techs); await db.saveJob(j); cur=j; closeSheet(); openJob(j.id); toast("Job started");
 }
+
+const SHOP={site:"Sure Power Shop", address:"200 Industrial Highway, Ridley Park, PA 19078"};
+function shopSheet(){
+  openSheet("Shop job", `<p class="small muted" style="margin:0">For work at the shop with no job number. Site and address are filled in; a PM checklist is set to <b>Shop</b>. Files are named by asset.</p>
+    <div class="fld"><label for="s-assets">Asset(s)</label><input id="s-assets" placeholder="TRL046 TRL033" autocapitalize="characters" autocomplete="off"></div>
+    <div class="fld"><label for="s-tech">Technician(s)</label><input id="s-tech" value="${esc(tech())}" autocomplete="off"></div>
+    <button class="btn red wide" id="s-go" type="button">Start shop job</button>`);
+}
+async function startShop(){
+  const g=id=>($(id).value||"").trim(), j=newJob();
+  Object.assign(j.wo,{site:SHOP.site, address:SHOP.address, assets:g("s-assets").toUpperCase().replace(/\s*,\s*/g," "), techs:g("s-tech")}); j.shop=true;
+  if (!j.wo.assets){ toast("Enter the asset(s)"); return; }
+  ls.set("fb.tech", j.wo.techs); await db.saveJob(j); cur=j; closeSheet(); openJob(j.id); toast("Shop job started");
+}
+const HELP=`<ol class="help">
+  <li><b>Start the job.</b> Rental job: in the ERP open the trailer, tap <b>Rental History</b>, then the green <b>Start FieldBook job</b> button. Check the filled-in lines and tap Start job. Shop work with no job #: <b>+ New job → Shop job</b>.</li>
+  <li><b>Work Order.</b> Tap the Work Order tile. Fill in what's missing; you and the customer sign on the screen at the end.</li>
+  <li><b>Add a checklist.</b> Tap <b>+ Add checklist</b>, pick Startup or PM and the asset (one checklist per asset). Work down the lines, tick each one, type the readings. Red means out of spec. A whole section you can't do: pick <i>Not performed</i> at its top.</li>
+  <li><b>Photos (optional).</b> Each section has a 📷 button; crop to the screen and it saves small. Job photos go in the Photos tile.</li>
+  <li><b>Send.</b> Tap <b>Send PDF + CSV</b>: one PDF + one CSV through your phone's Share (email them to the office). Send at the end of each day too; it saves your progress off the phone.</li>
+  <li><b>No signal?</b> FieldBook works offline once installed (Add to Home Screen). Your work stays on this phone until you send it.</li>
+</ol><p class="small muted" style="margin:0">Questions: Don Senavitis.</p>`;
+function helpSheet(){ ls.set("fb.helpSeen","1"); $("helpHint").hidden=true; openSheet("How to use FieldBook", HELP); }
+$("helpOpen").addEventListener("click", helpSheet); $("helpOpen2").addEventListener("click", helpSheet);
+if (!ls.get("fb.helpSeen","")) $("helpHint").hidden=false;
 
 // ---------- job view ----------
 async function openJob(id){
@@ -731,11 +759,13 @@ $("sclose").addEventListener("click", closeSheet);
 $("sheet").addEventListener("click", async e=>{
   const t=e.target; if (t===$("sheet")) return closeSheet();
   if (t.id==="n-go") return startJob();
+  if (t.id==="n-shop") return shopSheet();
+  if (t.id==="s-go") return startShop();
   if (t.id==="n-paste"){ openSheet("Paste a Rental Agreement", `<p class="small muted" style="margin:0">Open the agreement in the ERP, select all of its text, copy, and paste it here.</p><div class="fld"><textarea id="ra-text" rows="8" placeholder="Agreement ID: … Job Number: … Site Name: …"></textarea></div><button class="btn red wide" id="ra-read" type="button">Read agreement</button>`); return; }
   if (t.id==="ra-read"){ const r=raFromText($("ra-text").value); if (!r){ toast("No Job Number, Site Name or Rented Asset found"); return; } try{ window.__jobs=await db.allJobs(); }catch(_){ window.__jobs=[]; } return raSheet(r); }
   if (t.id==="ra-go") return raStart();
   if (t.id==="ra-open"){ closeSheet(); return openJob(t.dataset.id); }
-  if (t.id==="a-go"){ const pk=(document.querySelector("input[name=pk]:checked")||{}).value; if (!pk) return; const cl=newChecklist(pk, ($("a-asset").value||"").trim().toUpperCase()); cur.checklists.push(cl); await db.saveJob(cur); closeSheet(); openCL(cl.id); return; }
+  if (t.id==="a-go"){ const pk=(document.querySelector("input[name=pk]:checked")||{}).value; if (!pk) return; const cl=newChecklist(pk, ($("a-asset").value||"").trim().toUpperCase()); if (cur.shop && PACKS[pk].location) cl.location="shop"; cur.checklists.push(cl); await db.saveJob(cur); closeSheet(); openCL(cl.id); return; }
   if (t.id==="c-full") return finishCrop(false);
   if (t.id==="c-crop") return finishCrop(true);
   if (t.id==="rm-no") return closeSheet();
@@ -758,7 +788,8 @@ $("sheet").addEventListener("change", async e=>{ const t=e.target;
 // ---------- send: one PDF + one CSV ----------
 const safe = s => String(s||"").trim().replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g," ").slice(0,70);
 function baseName(j){ const kinds=[...new Set(j.checklists.map(c=>packOf(c).kind))]; const kind=kinds.length?kinds.map(k=>k==="pm"?"PM":k[0].toUpperCase()+k.slice(1)).join("+"):"Job";
-  return safe(`${j.wo.job||"NoJob"} ${j.wo.site||""} ${kind} ${today()}${j.sends.length?" ("+(j.sends.length+1)+")":""}`); }
+  const who = j.wo.job || (j.shop ? (j.wo.assets||"").split(/\s+/)[0] : "") || "NoJob", where = (j.shop && !j.wo.job) ? "Shop" : (j.wo.site||"");
+  return safe(`${who} ${where} ${kind} ${today()}${j.sends.length?" ("+(j.sends.length+1)+")":""}`); }
 function openSend(){
   const j=cur; if (!j) return; const ws=woStats(j);
   const warn=[]; if (!ws.signed) warn.push("The Work Order is not fully signed.");
@@ -1016,7 +1047,7 @@ function installHint(){
     :"<b>Install it:</b> open the browser's ⋮ menu and tap <b>Add to Home screen</b> or <b>Install app</b>. It will then open without signal.")+` <button class="btn ghost" type="button" id="hintOk" style="min-height:34px;padding:4px 10px;margin-left:6px">OK</button>`;
   $("installHint").hidden=false; $("hintOk").onclick=()=>{ ls.set("fb.hintDone","1"); $("installHint").hidden=true; };
 }
-window.FieldBook = { version:VERSION, packs:PACKS, packVersions:PACKV, save:()=>db.saveJob(cur), buildPdf:j=>buildPdf(j||cur), buildCsv:j=>buildCsv(j||cur), current:()=>cur };
+window.FieldBook = { version:VERSION, packs:PACKS, packVersions:PACKV, save:()=>db.saveJob(cur), buildPdf:j=>buildPdf(j||cur), buildCsv:j=>buildCsv(j||cur), current:()=>cur, baseName:j=>baseName(j||cur) };
 (async ()=>{
   idb=await openDB();
   if (idb){ persistent=true; try{ if (navigator.storage&&navigator.storage.persist) await navigator.storage.persist(); }catch(_){} }
