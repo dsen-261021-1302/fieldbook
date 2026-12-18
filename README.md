@@ -57,8 +57,15 @@ Planned: G9000 225 / 500 kVA SMS, Toshiba standalone, Vertiv / NPower PM, load t
 
 Enter job # **LTCOLUMBO** to create a synthetic demo job (fake screens, fake readings). Automated test: `tests/e2e.js` (Playwright; run against a local server, `node tests/e2e.js <photo-folder> <out-folder>`; test photos are kept locally, never in this repo).
 
+## Security
+
+- **Security lock:** `index.html` carries a Content-Security-Policy line at the top of `<head>`. The app may load and connect only to its own site; photos, PDFs and downloads use `blob:` / `data:`. Every page keeps this line. Removing or loosening it is a deliberate decision, never a side effect of another change.
+- Text that arrives in a link (Work Order link, Rental Agreement link) is always shown through `esc()`, never as raw HTML.
+- **`sw.js` must never be empty.** It is what lets FieldBook open with no signal. Bump its cache name on every release; `tests/offline.js` checks it.
+
 ## Change log
 
+- **0.3.4 · 2026-12-18**: Restored the offline service worker (`sw.js` was committed empty in 0.3.3, so the app could not open without signal). Added the security lock (Content-Security-Policy: the app connects only to its own site). New test `tests/offline.js`.
 - **0.3.3 · 2026-12-09**: How to use guide covers the office Work Order link (tech: tap the link; office: Send Work Order to a tech).
 - **0.3.2 · 2026-12-09**: **Send Work Order to a tech (link)** on the job screen. The office fills the Work Order (Type / Description rows, Ordered by, comments) and texts or emails a link; tapping it opens the job on the tech's phone with that Work Order. Compressed, after "#" only, no signatures; duplicate-link warning. Test: tests/wolink.js.
 - **0.3.1 · 2026-12-09**: **Shop job** on the New job screen (asset + technician only; Site = Sure Power Shop, 200 Industrial Highway, Ridley Park, PA 19078; a PM is set to Shop; files named by asset, e.g. "TRL046 Shop PM 2026-12-09"). **How to use FieldBook** guide on the home screen, with a "New to FieldBook?" banner until it is opened once.

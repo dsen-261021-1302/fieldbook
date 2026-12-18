@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Security lock: this app talks only to its own site. Every page keeps this line; removing or loosening it is a deliberate decision. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FieldBook</title>
 <meta name="theme-color" content="#111820">
@@ -226,8 +228,8 @@ details.sec>summary .st.done{background:rgba(255,255,255,.2);border-radius:4px;p
 <script>
 (() => {
 "use strict";
-const VERSION = "0.3.3";
-const VDATE = "2026-12-09";
+const VERSION = "0.3.4";
+const VDATE = "2026-12-18";
 const PACK_FILES = ["packs/g9k1m-sms.json", "packs/g9k1m-pm.json"];
 // Every earlier pack version stays available, so a job always opens on the exact checklist it was started on.
 const ARCHIVE_FILES = ["packs/archive/g9k1m-pm@1.0.0.json", "packs/archive/g9k1m-pm@1.1.0.json", "packs/archive/g9k1m-sms@1.0.0.json", "packs/archive/g9k1m-sms@1.1.0.json", "packs/archive/g9k1m-sms@1.2.0.json"];
