@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Security lock: this page talks only to its own site. Every page keeps this line; removing or loosening it is a deliberate decision. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FieldBook Survey</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1ea;font:16px/1.45 "Segoe UI",Roboto,Arial,sans-serif;color:#1d2430}
+.page{max-width:760px;margin:0 auto;background:#fff;padding:20px 18px 30px;border-top:6px solid #c8102e}
+.eyebrow{font:600 10.5px/1.2 monospace;letter-spacing:.14em;color:#6b7280}
+h1{font:800 30px/1.05 "Arial Narrow","Roboto Condensed",Arial,sans-serif;text-transform:uppercase;margin:8px 0 4px}h1 em{font-style:normal;color:#f26a1b}
+.purpose{margin:0 0 6px}.origin{font:10.5px monospace;color:#666;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid #1d2430;font-size:12px}
+.grid div{padding:5px 8px;border-right:1px solid #1d2430;border-bottom:1px solid #1d2430}
+.grid div:nth-child(3n){border-right:0}.grid div:nth-child(n+4){border-bottom:0}
+.grid span{display:block;font:600 9px monospace;letter-spacing:.1em;color:#6b7280}
+.intro{background:#fff4e8;border-left:5px solid #f26a1b;padding:10px 12px;margin:16px 0;font-size:15px}
+section{margin:22px 0 0}
+h2{font:800 15px Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#c8102e;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+h2 b{background:#1d2430;color:#fff;font:700 11px monospace;padding:3px 6px;border-radius:3px}
+.q{margin:0 0 16px}.q>label,.q>.l{display:block;font-weight:600;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid #c9ced6;background:#fff;border-radius:22px;padding:9px 14px;font:inherit;font-size:15px;color:#1d2430;cursor:pointer;min-height:44px}
+.opts button.on{background:#1f6feb;border-color:#1f6feb;color:#fff}
+.multi button.on{background:#1a7f37;border-color:#1a7f37}
+.slider{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin-bottom:10px}
+.slider input{width:100%;accent-color:#f26a1b;height:30px}
+.slider .v{font:700 14px monospace;min-width:92px;text-align:right;color:#555}
+.slider .n{grid-column:1/-1;font-size:14px}
+.ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11.5px;color:#888;margin-top:-6px}
+.say{display:flex;gap:8px;align-items:flex-start}
+textarea,input[type=text]{width:100%;font:inherit;padding:10px;border:2px solid #c9ced6;border-radius:8px}
+textarea{min-height:70px}
+.mic{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#f26a1b;color:#fff;font-size:22px;cursor:pointer}
+.mic.live{background:#c8102e;animation:p 1s infinite}@keyframes p{50%{opacity:.5}}
+.hint{font-size:12.5px;color:#777;margin-top:4px}
+.hide{display:none}
+.send{margin-top:26px;padding:16px;border:2px solid #1d2430;border-radius:6px;background:#fafafa}
+.send button{display:block;width:100%;margin:8px 0;padding:14px;font:700 17px Arial;border:0;border-radius:8px;color:#fff;cursor:pointer}
+.b1{background:#c8102e}.b2{background:#374151}
+#out{white-space:pre-wrap;font:12px monospace;background:#fff;border:1px solid #ddd;padding:8px;max-height:200px;overflow:auto;display:none}
+.foot{margin-top:26px}.ink{background:#1d2430;color:#e5e7eb;display:flex;justify-content:space-between;gap:8px;padding:7px 10px;font:10px monospace;letter-spacing:.06em;flex-wrap:wrap}
+</style></head><body><div class="page">
+
+<div class="eyebrow">SURE POWER · UPS RENTAL · FIELDBOOK</div>
+<h1>FieldBook <em>Survey</em></h1>
+<p class="purpose">Two minutes of taps that tell Don what to fix, build or drop next in FieldBook.</p>
+<div class="origin">ORIGIN · Feedback survey · Created 2026-12-29 · Produced by Claude (Opus 5.5) for Don Senavitis · Derived from FieldBook v0.3.5 and its open items · Status: Rev 1.0</div>
+<div class="grid">
+<div><span>DOC ID</span><b>SRV2026-12-29</b></div><div><span>REV</span><b>1.0</b></div><div><span>PREPARED FOR</span><b>FieldBook users</b></div>
+<div><span>ISSUED BY</span><b>Don Senavitis</b></div><div><span>SYSTEM</span><b>FieldBook v0.3.5</b></div><div><span>TIME</span><b>About 2 minutes</b></div></div>
+
+<div class="intro">Tap your answers. Nothing is wrong to say. "I haven't used it" is a useful answer too. For anything you'd rather say than type, tap the orange <b>🎤</b> (or the mic on your phone's keyboard) and talk. At the end, tap <b>Email my answers</b>. They go to Don, with John copied.</div>
+
+<section><h2><b>1</b>About you</h2>
+<div class="q"><label for="name">Your name</label><input type="text" id="name" autocomplete="name"></div>
+<div class="q"><div class="l">Your role</div><div class="opts" data-k="role"><button>Office</button><button>Field tech</button><button>Manager</button></div></div>
+<div class="q"><div class="l">Devices you'd use it on (tap all)</div><div class="opts multi" data-k="devices"><button>iPhone</button><button>Android phone</button><button>Tablet</button><button>Laptop</button></div></div>
+<div class="q"><div class="l">How far have you got with FieldBook?</div><div class="opts" data-k="usage"><button>Haven't opened it</button><button>Opened it, looked around</button><button>Tried a demo job</button><button>Used it on a real job</button></div></div>
+</section>
+
+<section id="notyet" class="hide"><h2><b>2</b>What's in the way</h2>
+<div class="q"><div class="l">Why not yet? (tap all that apply)</div><div class="opts multi" data-k="blockers"><button>Didn't know I should</button><button>No time</button><button>Not sure how to start</button><button>Paper is faster</button><button>Install trouble</button><button>No job to use it on</button><button>Nobody asked me to</button></div></div>
+<div class="q"><div class="l">What would get you to try it?</div><div class="opts multi" data-k="wouldHelp"><button>10-minute walkthrough with Don</button><button>Short video</button><button>Use it with someone on a real job</button><button>Told it's required</button><button>Fewer steps</button></div></div>
+</section>
+
+<section id="used" class="hide"><h2><b>2</b>How it went</h2>
+<p class="hint">Slide each one. Leave it in the middle if you didn't use that part.</p>
+<div id="ease"></div>
+<div class="slider"><span class="n">Compared with the way you do it now, FieldBook is…</span><input type="range" min="1" max="5" value="3" data-k="speed"><span class="v"></span><span class="ends"><span>much slower</span><span>much faster</span></span></div>
+<div class="q"><div class="l">Did anything go wrong? (tap all)</div><div class="opts multi" data-k="problems"><button>Lost work</button><button>Wouldn't open offline</button><button>Photo trouble</button><button>Signature trouble</button><button>Send / PDF trouble</button><button>Confusing wording</button><button>Too many taps</button><button>Nothing went wrong</button></div></div>
+</section>
+
+<section id="office" class="hide"><h2><b>3</b>Office questions</h2>
+<div class="q"><div class="l">Starting a job from the ERP green button</div><div class="opts" data-k="greenButton"><button>Works well</button><button>Works, but clunky</button><button>Didn't work</button><button>Haven't tried</button></div></div>
+<div class="q"><div class="l">Sending a Work Order to a tech by link</div><div class="opts" data-k="woLink"><button>Works well</button><button>Works, but clunky</button><button>Didn't work</button><button>Haven't tried</button></div></div>
+<div class="q"><div class="l">Work Order TYPE column should be…</div><div class="opts" data-k="typeColumn"><button>A pick list</button><button>Free text</button><button>Pick list + "Other"</button><button>Don't care</button></div></div>
+<div class="q"><div class="l">Which TYPE choices do you use? (tap all)</div><div class="opts multi" data-k="typeChoices"><button>System</button><button>Trailer</button><button>Battery Cabinet</button><button>Labor</button><button>Standby</button><button>Parts</button><button>Travel</button><button>Other</button></div></div>
+<div class="q"><div class="l">Separate Work Orders for "Covered under rental" vs "Billable"</div><div class="opts" data-k="billing"><button>Yes, needed</button><button>Nice to have</button><button>Not needed</button></div></div>
+</section>
+
+<section id="tech" class="hide"><h2><b>3</b>Field questions</h2>
+<div class="q"><div class="l">Phone signal where you work</div><div class="opts" data-k="signal"><button>Usually good</button><button>Hit or miss</button><button>Usually none</button></div></div>
+<div class="q"><div class="l">Photographing UPS screens instead of writing numbers</div><div class="opts" data-k="screenPhotos"><button>Yes, much better</button><button>OK for some screens</button><button>Rather write them</button></div></div>
+<div class="q"><div class="l">Checklist line wording</div><div class="opts" data-k="wording"><button>Clear</button><button>Mostly clear</button><button>Often confusing</button></div></div>
+<div class="q"><div class="l">Doing it on a phone vs a tablet</div><div class="opts" data-k="screen"><button>Phone is fine</button><button>Tablet would be better</button><button>Need a laptop</button></div></div>
+</section>
+
+<section id="all" class="hide"><h2><b>4</b>What next</h2>
+<div class="q"><div class="l">Build these first (tap up to 3)</div><div class="opts multi" data-k="priorities" data-max="3"><button>Multiple Work Orders per job</button><button>225 / 500 kVA checklists</button><button>NPower / Vertiv PM</button><button>Load test module</button><button>Upload straight to the ERP</button><button>Simpler screens</button><button>Training / walkthrough</button></div></div>
+<div class="slider"><span class="n">Would you use FieldBook on your next job?</span><input type="range" min="0" max="10" value="5" data-k="nextJob"><span class="v"></span><span class="ends"><span>no way</span><span>definitely</span></span></div>
+<div class="q"><label for="change">The one thing you'd change</label><div class="say"><textarea id="change" data-k="oneChange"></textarea><button class="mic" data-for="change" aria-label="Speak">🎤</button></div></div>
+<div class="q"><label for="other">Anything else (say it, don't type it)</label><div class="say"><textarea id="other" data-k="anythingElse"></textarea><button class="mic" data-for="other" aria-label="Speak">🎤</button></div><div class="hint" id="micHint"></div></div>
+</section>
+
+<div class="send">
+<button class="b1" id="mail">Email my answers (to Don, cc John)</button>
+<button class="b2" id="copy">Copy my answers</button>
+<div id="out"></div>
+</div>
+
+<div class="foot"><div class="grid">
+<div><span>DOC ID</span><b>SRV2026-12-29</b></div><div><span>REV</span><b>1.0</b></div><div><span>PREPARED FOR</span><b>FieldBook users</b></div>
+<div><span>ISSUED BY</span><b>Don Senavitis</b></div><div><span>SYSTEM</span><b>FieldBook v0.3.5</b></div><div><span>TIME</span><b>About 2 minutes</b></div></div>
+<div class="ink"><span>SURE POWER · UPS RENTAL · FIELDBOOK</span><span>survey.html · rev 1.0</span></div></div>
+</div>
+
+<script>
+const TO="dsenavitis@sure-power.com", CC="jteofilak@sure-power.com";
+const A={};
+const EASE=[["install","Installing it"],["startJob","Starting a job"],["workOrder","Filling the Work Order"],["checklist","Ticking a checklist"],["photos","Taking photos"],["send","Send (PDF + CSV)"]];
+const FACE=["","Very hard","Hard","OK","Easy","Very easy"];
+const ease=document.getElementById("ease");
+EASE.forEach(([k,t])=>{ease.insertAdjacentHTML("beforeend",`<div class="slider"><span class="n">${t}</span><input type="range" min="1" max="5" value="3" data-k="ease_${k}"><span class="v"></span><span class="ends"><span>very hard</span><span>very easy</span></span></div>`);});
+function label(inp){const k=inp.dataset.k,v=+inp.value;if(k==="speed")return["","Much slower","Slower","About the same","Faster","Much faster"][v];if(k==="nextJob")return v+" / 10";return FACE[v];}
+document.querySelectorAll('input[type=range]').forEach(r=>{const v=r.parentElement.querySelector(".v");const up=()=>{v.textContent=label(r);};r.addEventListener("input",()=>{r.dataset.touched=1;up();});up();});
+document.querySelectorAll(".opts").forEach(g=>{const k=g.dataset.k,multi=g.classList.contains("multi"),max=+g.dataset.max||99;
+ g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  if(multi){if(!b.classList.contains("on")&&g.querySelectorAll(".on").length>=max)return;b.classList.toggle("on");A[k]=[...g.querySelectorAll(".on")].map(x=>x.textContent);}
+  else{g.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");A[k]=b.textContent;}
+  route();}));});
+function show(id,on){document.getElementById(id).classList.toggle("hide",!on);}
+function route(){const u=A.usage,r=A.role;const none=u==="Haven't opened it";const tried=u&&!none;
+ show("notyet",!!u&&(none||u==="Opened it, looked around"));show("used",!!tried&&u!=="Opened it, looked around");
+ show("office",r==="Office"||r==="Manager");show("tech",r==="Field tech");show("all",!!u);}
+// Voice: Web Speech where the browser has it; otherwise the keyboard mic.
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.getElementById("micHint").textContent=SR?"Tap 🎤, talk, tap again to stop.":"On this device, tap the mic on your keyboard to talk.";
+document.querySelectorAll(".mic").forEach(m=>{
+ if(!SR){m.addEventListener("click",()=>document.getElementById(m.dataset.for).focus());return;}
+ let rec=null;m.addEventListener("click",()=>{
+  if(rec){rec.stop();return;}
+  const ta=document.getElementById(m.dataset.for);rec=new SR();rec.lang="en-US";rec.continuous=true;rec.interimResults=false;
+  const base=ta.value?ta.value.trim()+" ":"";let said="";
+  rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)said+=e.results[i][0].transcript+" ";ta.value=base+said.trim();};
+  rec.onend=()=>{m.classList.remove("live");rec=null;};rec.onerror=()=>{m.classList.remove("live");rec=null;ta.focus();};
+  m.classList.add("live");rec.start();});});
+function collect(){
+ const o={name:document.getElementById("name").value.trim(),date:new Date().toISOString().slice(0,10)};
+ document.querySelectorAll('.opts').forEach(g=>{const k=g.dataset.k;if(A[k]!==undefined&&!g.closest('.hide')&&(!Array.isArray(A[k])||A[k].length))o[k]=A[k];});
+ document.querySelectorAll('input[type=range]').forEach(r=>{if(r.dataset.touched&&!r.closest(".hide"))o[r.dataset.k]=label(r);});
+ document.querySelectorAll("textarea").forEach(t=>{if(t.value.trim()&&!t.closest('.hide'))o[t.dataset.k]=t.value.trim();});
+ return o;}
+function text(o){const L=["FieldBook Survey · SRV2026-12-29 rev1.0",""];
+ for(const[k,v]of Object.entries(o))L.push(k+": "+(Array.isArray(v)?v.join("; "):v));
+ L.push("","DATA "+JSON.stringify(o));return L.join("\n");}
+document.getElementById("mail").addEventListener("click",()=>{const o=collect();
+ const s=encodeURIComponent("FieldBook Survey - "+(o.name||"no name")+" - "+o.date);
+ location.href="mailto:"+TO+"?cc="+CC+"&subject="+s+"&body="+encodeURIComponent(text(o));});
+document.getElementById("copy").addEventListener("click",async()=>{const t=text(collect());const out=document.getElementById("out");out.style.display="block";out.textContent=t;
+ try{await navigator.clipboard.writeText(t);out.insertAdjacentText("afterbegin","Copied. Paste it into an email to Don (cc John).\n\n");}catch(e){const r=document.createRange();r.selectNodeContents(out);getSelection().removeAllRanges();getSelection().addRange(r);}});
+</script>
+</body></html>

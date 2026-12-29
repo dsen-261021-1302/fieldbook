@@ -39,6 +39,15 @@ const OUT = process.argv[3]; const BASE = 'http://localhost:8765/';
   await pg.screenshot({ path: OUT + '/offline.png' });
   await ctx.setOffline(false);
 
+  // Second page must not replace the cached FieldBook page (0.3.5).
+  await pg.goto(BASE + 'survey.html'); await pg.waitForSelector('#mail');
+  ok(!!(await pg.getAttribute('meta[http-equiv="Content-Security-Policy"]', 'content')), 'survey.html carries the security lock');
+  await ctx.setOffline(true);
+  await pg.goto(BASE); await pg.waitForSelector('#newJob', { timeout: 10000 });
+  ok(true, 'offline after visiting survey.html: FieldBook still opens');
+  await pg.goto(BASE + 'survey.html'); ok(!!(await pg.$('#mail')), 'offline: survey.html opens from cache');
+  await ctx.setOffline(false);
+
   ok(errs.length === 0, 'no script or security-policy errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
   await b.close();
 })();
